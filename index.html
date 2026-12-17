@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMPHOTOGO — Photography Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="ads/ads.css">
+</head>
+<body>
+  <div class="ad-rail ad-rail--left" id="adRailLeft" hidden></div>
+  <div class="ad-rail ad-rail--right" id="adRailRight" hidden></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">AMPHOTOGO</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="blog.html">Blog</a>
+        <a href="legal.html">Legal</a>
+        <button class="theme-toggle" data-theme-toggle type="button">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1 id="heroTitle">AMPHOTOGO</h1>
+        <p id="heroSubtitle">Photography portfolio — portraits, landscapes, and festival stories.</p>
+        <div>
+          <a class="btn" href="#portfolio" id="heroCta">View Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="page-section">
+      <div class="container">
+        <div class="category-bar" id="categoryBar"></div>
+        <div class="masonry" id="portfolioGrid"></div>
+      </div>
+    </section>
+
+    <div id="contactMount"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> AMPHOTOGO</span>
+      <span><a href="legal.html">Privacy & Terms</a></span>
+    </div>
+  </footer>
+
+  <div class="modal" id="photoModal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" type="button">×</button>
+      <div class="modal-stage">
+        <button class="modal-nav prev" id="modalPrev" type="button">‹</button>
+        <img id="modalImage" src="" alt="">
+        <button class="modal-nav next" id="modalNext" type="button">›</button>
+      </div>
+      <div class="modal-caption">
+        <div>
+          <strong id="modalTitle"></strong>
+          <div id="modalDesc" style="opacity:.8;font-size:.85rem;"></div>
+        </div>
+        <div class="modal-counter" id="modalCounter"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="ads/ads-config.js"></script>
+  <script>
+    window.initTheme();
+    window.renderContactSection(document.getElementById('contactMount'));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // hero text from config
+    if (window.SITE_CONFIG.hero) {
+      document.getElementById('heroTitle').textContent = window.SITE_CONFIG.hero.title;
+      document.getElementById('heroSubtitle').textContent = window.SITE_CONFIG.hero.subtitle;
+      document.getElementById('heroCta').textContent = window.SITE_CONFIG.hero.ctaText;
+    }
+    // side ad rails (only if enabled)
+    if (window.ADS_CONFIG && window.ADS_CONFIG.enabled) {
+      const l = document.getElementById('adRailLeft');
+      const r = document.getElementById('adRailRight');
+      l.innerHTML = `<div class="ad-slot-box">${window.ADS_CONFIG.leftHtml || 'Ad slot'}</div>`;
+      r.innerHTML = `<div class="ad-slot-box">${window.ADS_CONFIG.rightHtml || 'Ad slot'}</div>`;
+      l.hidden = false; r.hidden = false;
+    }
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
