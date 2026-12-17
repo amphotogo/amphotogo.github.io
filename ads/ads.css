@@ -1,0 +1,30 @@
+.ad-rail {
+  display: none;
+}
+@media (min-width: 1360px) {
+  .ad-rail {
+    display: flex;
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 130px;
+    min-height: 420px;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    pointer-events: auto;
+  }
+  .ad-rail--left { left: 14px; }
+  .ad-rail--right { right: 14px; }
+  .ad-rail[hidden] { display: none !important; }
+  .ad-slot-box {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: var(--surface-muted);
+    font-size: 11px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+}
