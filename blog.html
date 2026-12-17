@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — AMPHOTOGO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">AMPHOTOGO</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#portfolio">Portfolio</a>
+        <a href="blog.html">Blog</a>
+        <a href="legal.html">Legal</a>
+        <button class="theme-toggle" data-theme-toggle type="button">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-section">
+    <div class="container">
+      <h1>Journal</h1>
+      <div class="blog-list" id="blogList"></div>
+    </div>
+  </main>
+
+  <div id="contactMount"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> AMPHOTOGO</span>
+      <span><a href="legal.html">Privacy & Terms</a></span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/contact.js"></script>
+  <script>
+    window.initTheme();
+    window.renderContactSection(document.getElementById('contactMount'));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="js/blog.js"></script>
+</body>
+</html>
