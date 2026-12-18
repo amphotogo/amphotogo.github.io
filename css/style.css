@@ -217,6 +217,37 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
 }
 
 /* --------------------------------------------------------------------------
+   HERO TYPING HEADLINE ANIMATION
+   - Reserves minimum height so the buttons don't jump when text changes length
+   - Adds the orange blinking vertical cursor
+   -------------------------------------------------------------------------- */
+.typing-heading {
+  /* Keeps room for 2 lines on desktop and 3 lines on narrow mobile screens */
+  min-height: 2.1em;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background: #EC6426; /* Orange brand cursor */
+  animation: cursorBlink 0.85s steps(2, start) infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .typing-heading {
+    min-height: 3.2em;
+  }
+}
+
+/* --------------------------------------------------------------------------
    BUTTONS (capsule style)
    Used by View Portfolio, Book Your Slot, Send Message, and modal Close.
    -------------------------------------------------------------------------- */
