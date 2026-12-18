@@ -48,9 +48,9 @@ window.SITE_CONFIG = {
   // --------------------------------------------------------------------------
   heroTyping: {
     offerings: [
-      "editorial </br> portraits",
+      "editorial portrait shoot",
       "modern headshots",
-      "experimental concepts",
+      "experimental concept shoot",
       "fun short-form videos"
     ]
   },
