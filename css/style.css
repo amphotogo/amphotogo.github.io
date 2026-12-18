@@ -1,30 +1,61 @@
+/* ==========================================================================
+   AMPHOTOGO MAIN STYLESHEET
+   Sections:
+   1. Color variables & Light/Dark theme tokens
+   2. Base layout & typography
+   3. Header, Logo & Navigation
+   4. Hero section
+   5. Category filter & Masonry portfolio grid
+   6. FULLSCREEN Photo Modal (carousel)
+   7. Floating draggable green "BOOK YOUR SLOT NOW" badge
+   8. Contact section & form
+   9. Blog & Legal pages
+   10. Footer & Social links
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. COLOR VARIABLES & THEME TOKENS
+   Your brand palette:
+   - Orange #EC6426 (primary accent)
+   - Yellow #F8A91F (secondary accent)
+   - Cream  #FDE3CF (light background / dark text)
+   - Brown  #632713 (dark background / light text)
+   - Green  #34B369 (sprinkled accent + floating booking badge)
+   -------------------------------------------------------------------------- */
 :root {
   --orange: #EC6426;
   --yellow: #F8A91F;
   --cream: #FDE3CF;
   --brown: #632713;
+  --green: #34b369;
 
+  /* Light theme defaults */
   --bg: #FDE3CF;
   --surface: #FFF0E2;
   --surface-muted: rgba(99, 39, 19, 0.06);
   --text: #632713;
   --text-muted: rgba(99, 39, 19, 0.72);
   --border: rgba(99, 39, 19, 0.16);
-  --shadow: 0 12px 32px rgba(99, 39, 19, 0.12);
+  --shadow: 0 12px 32px rgba(99, 39, 19, 0.14);
 }
 
+/* Dark theme overrides (activated by data-theme="dark" on <html>) */
 html[data-theme="dark"] {
   --bg: #632713;
   --surface: #4d1e0e;
   --surface-muted: rgba(253, 227, 207, 0.07);
   --text: #FDE3CF;
-  --text-muted: rgba(253, 227, 207, 0.72);
-  --border: rgba(253, 227, 207, 0.16);
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --text-muted: rgba(253, 227, 207, 0.74);
+  --border: rgba(253, 227, 207, 0.18);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
+/* --------------------------------------------------------------------------
+   2. BASE LAYOUT & TYPOGRAPHY
+   -------------------------------------------------------------------------- */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
@@ -32,6 +63,12 @@ body {
   color: var(--text);
   transition: background .25s ease, color .25s ease;
   line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Lock background scroll when the fullscreen modal is open */
+body.modal-open {
+  overflow: hidden;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -42,36 +79,62 @@ img { max-width: 100%; display: block; }
   margin: 0 auto;
 }
 
-/* Header / Nav */
+/* --------------------------------------------------------------------------
+   3. HEADER, LOGO & NAVIGATION
+   -------------------------------------------------------------------------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
+
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 0;
+  padding: 12px 0;
 }
+
+/* Brand / Logo wrapper */
 .brand {
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
+
+/* Inline SVG logo scales smoothly in header */
+.brand-logo {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+/* Large logo used in hero area */
+.hero-logo {
+  height: 64px;
+  width: auto;
+  margin-bottom: 6px;
+}
+
+/* Navigation links */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   font-size: 0.92rem;
   font-weight: 500;
+  flex-wrap: wrap;
 }
-.nav-links a:hover { color: var(--orange); }
 
+.nav-links a:hover {
+  color: var(--green); /* Green sprinkle on nav hover */
+}
+
+/* Theme toggle button */
 .theme-toggle {
   border: 1px solid var(--border);
   background: var(--surface);
@@ -81,30 +144,51 @@ img { max-width: 100%; display: block; }
   cursor: pointer;
   font-family: inherit;
   font-weight: 500;
+  transition: border-color .2s ease, color .2s ease;
+}
+.theme-toggle:hover {
+  border-color: var(--green);
+  color: var(--green);
 }
 
-/* Hero */
+/* --------------------------------------------------------------------------
+   4. HERO SECTION
+   -------------------------------------------------------------------------- */
 .hero {
-  padding: 72px 0 48px;
+  padding: 64px 0 40px;
+  position: relative;
 }
+
 .hero-inner {
   display: grid;
-  gap: 20px;
+  gap: 16px;
   max-width: 760px;
 }
+
 .hero h1 {
   margin: 0;
-  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-size: clamp(2.3rem, 6vw, 4.2rem);
   line-height: 1.05;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
+
 .hero p {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   color: var(--text-muted);
   max-width: 560px;
 }
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -118,22 +202,37 @@ img { max-width: 100%; display: block; }
   cursor: pointer;
   background: var(--orange);
   color: #fff;
-  transition: transform .15s ease, background .2s ease;
+  transition: transform .15s ease, background .2s ease, color .2s ease;
 }
-.btn:hover { background: var(--yellow); color: var(--brown); transform: translateY(-1px); }
-.btn-secondary {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
+.btn:hover {
+  background: var(--yellow);
+  color: var(--brown);
+  transform: translateY(-1px);
 }
 
-/* Category bar */
+.btn-green {
+  background: var(--green);
+  color: #fff;
+}
+.btn-green:hover {
+  background: #2a9656;
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   5. CATEGORY FILTER & MASONRY PORTFOLIO GRID
+   -------------------------------------------------------------------------- */
+.page-section {
+  padding: 40px 0;
+}
+
 .category-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 16px 0 28px;
+  margin: 12px 0 26px;
 }
+
 .category-btn {
   padding: 8px 16px;
   border-radius: 999px;
@@ -144,18 +243,27 @@ img { max-width: 100%; display: block; }
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
+  transition: all .2s ease;
 }
+
+.category-btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* Active category uses the new green #34b369 */
 .category-btn.active {
-  background: var(--orange);
-  border-color: var(--orange);
+  background: var(--green);
+  border-color: var(--green);
   color: #fff;
 }
 
-/* Masonry Grid */
+/* Varied-height masonry columns */
 .masonry {
   columns: 3 280px;
   column-gap: 18px;
 }
+
 .card {
   break-inside: avoid;
   margin-bottom: 18px;
@@ -165,116 +273,289 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--border);
   cursor: pointer;
   position: relative;
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
+
 .card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow);
+  border-color: var(--green); /* Green highlight on hover */
 }
+
 .card img {
   width: 100%;
   height: auto;
   display: block;
 }
+
 .card-overlay {
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
-.card-title { font-weight: 600; font-size: 0.95rem; }
-.card-meta { font-size: 0.78rem; color: var(--text-muted); }
 
-/* Modal carousel */
+.card-title { font-weight: 600; font-size: 0.95rem; }
+.card-meta {
+  font-size: 0.78rem;
+  color: var(--green); /* Green category label */
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   6. FULLSCREEN PHOTO MODAL (RESPONSIVE)
+   Covers entire screen when a photo is clicked.
+   Includes clear Close button, prev/next arrows, caption bar, swipe support.
+   -------------------------------------------------------------------------- */
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 200;
   display: none;
-  align-items: center;
-  justify-content: center;
-  background: rgba(20, 8, 4, 0.86);
-  padding: 24px;
+  background: rgba(18, 7, 3, 0.96);
+  backdrop-filter: blur(6px);
+  color: #FDE3CF;
+  padding: 0;
 }
-.modal.open { display: flex; }
-.modal-content {
-  position: relative;
-  width: min(1000px, 100%);
-  max-height: 92vh;
+
+.modal.open {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  color: #FDE3CF;
 }
+
+/* Top bar inside fullscreen modal */
+.modal-topbar {
+  position: relative;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent);
+}
+
+.modal-counter {
+  color: #F8A91F;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+}
+
+/* Clear, easy-to-tap Close button */
+.modal-close {
+  background: rgba(253, 227, 207, 0.16);
+  border: 1px solid rgba(253, 227, 207, 0.3);
+  color: #FDE3CF;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .2s ease, border-color .2s ease;
+}
+.modal-close:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+/* Fullscreen stage that holds the image */
 .modal-stage {
   position: relative;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #2c1007;
-  border-radius: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 64px;
   overflow: hidden;
-  min-height: 300px;
 }
+
 .modal-stage img {
-  max-height: 72vh;
-  width: auto;
+  width: 100%;
+  height: 100%;
   max-width: 100%;
-  object-fit: contain;
-  margin: 0 auto;
+  max-height: 100%;
+  object-fit: contain; /* Shows the entire photo without cropping */
+  border-radius: 6px;
 }
+
+/* Left / Right carousel arrows */
 .modal-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  border: none;
-  background: rgba(253, 227, 207, 0.16);
+  border: 1px solid rgba(253, 227, 207, 0.25);
+  background: rgba(253, 227, 207, 0.14);
   color: #FDE3CF;
-  font-size: 1.4rem;
+  font-size: 1.6rem;
+  line-height: 1;
   cursor: pointer;
+  z-index: 215;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s ease, transform .15s ease;
 }
-.modal-nav:hover { background: var(--orange); }
-.modal-nav.prev { left: 12px; }
-.modal-nav.next { right: 12px; }
-.modal-close {
-  position: absolute;
-  top: -8px;
-  right: 0;
-  background: transparent;
-  border: none;
-  color: #FDE3CF;
-  font-size: 1.8rem;
-  cursor: pointer;
+.modal-nav:hover {
+  background: var(--green);
+  border-color: var(--green);
 }
+.modal-nav.prev { left: 16px; }
+.modal-nav.next { right: 16px; }
+
+/* Caption bar pinned along the bottom */
 .modal-caption {
+  position: relative;
+  z-index: 210;
   display: flex;
   justify-content: space-between;
-  gap: 16px;
   align-items: center;
+  gap: 16px;
   flex-wrap: wrap;
-  font-size: 0.92rem;
+  padding: 14px 24px 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.72), transparent);
+  font-size: 0.94rem;
 }
-.modal-counter { color: var(--yellow); font-weight: 600; }
 
-/* Contact section */
+.modal-caption-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #FDE3CF;
+}
+
+.modal-caption-desc {
+  opacity: 0.82;
+  font-size: 0.86rem;
+  color: #FDE3CF;
+}
+
+/* Mobile adjustments for fullscreen modal */
+@media (max-width: 640px) {
+  .modal-stage {
+    padding: 8px 14px;
+  }
+  .modal-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+  }
+  .modal-nav.prev { left: 8px; }
+  .modal-nav.next { right: 8px; }
+  .modal-caption {
+    padding: 12px 16px 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. FLOATING DRAGGABLE GREEN BOOKING BADGE
+   Irregular organic circle with stacked white text:
+   BOOK / YOUR / SLOT / NOW
+   Can be dragged with mouse or finger; hides automatically when modal is open.
+   -------------------------------------------------------------------------- */
+.booking-blob {
+  position: fixed;
+  top: 78%;
+  left: 82%;
+  width: 94px;
+  height: 94px;
+  z-index: 90;
+  background: var(--green);
+  /* Irregular organic circular shape (not a perfect circle) */
+  border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 24px rgba(52, 179, 105, 0.42);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none; /* Allows smooth finger dragging without scrolling page */
+  transition: opacity .25s ease, transform .25s ease;
+  animation: blobFloat 3.6s ease-in-out infinite;
+}
+
+.booking-blob:active {
+  cursor: grabbing;
+}
+
+.booking-blob.is-dragging {
+  animation: none;
+  transform: scale(1.06);
+  box-shadow: 0 14px 30px rgba(52, 179, 105, 0.55);
+}
+
+/* Stacked white lines of text inside the blob */
+.booking-blob span {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+/* Hide the floating badge whenever the fullscreen modal is active */
+body.modal-open .booking-blob {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.75);
+}
+
+/* Gentle floating animation while idle */
+@keyframes blobFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. CONTACT SECTION & FORM
+   Reusable section rendered on every page right before the footer.
+   -------------------------------------------------------------------------- */
 .contact-section {
   padding: 64px 0;
   margin-top: 40px;
   border-top: 1px solid var(--border);
 }
+
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 32px;
 }
-.contact-info p { color: var(--text-muted); }
+
+.contact-info h2 {
+  margin-top: 0;
+}
+
+.contact-info p {
+  color: var(--text-muted);
+}
+
 .contact-form {
   display: grid;
   gap: 12px;
 }
+
 .contact-form input,
 .contact-form textarea {
   width: 100%;
@@ -285,17 +566,38 @@ img { max-width: 100%; display: block; }
   color: var(--text);
   font-family: inherit;
   font-size: 0.95rem;
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
-.contact-form textarea { min-height: 120px; resize: vertical; }
-.form-status { font-size: 0.9rem; color: var(--yellow); }
 
-/* Blog & legal */
-.page-section { padding: 48px 0; }
+/* Green sprinkle on form focus */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(52, 179, 105, 0.18);
+}
+
+.contact-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-status {
+  font-size: 0.9rem;
+  color: var(--green);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   9. BLOG & LEGAL PAGES
+   -------------------------------------------------------------------------- */
 .blog-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 22px;
+  margin-top: 24px;
 }
+
 .blog-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -303,34 +605,85 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.blog-card img { aspect-ratio: 16/9; object-fit: cover; width: 100%; }
-.blog-card-body { padding: 16px; display: grid; gap: 8px; }
-.blog-card-body h3 { margin: 0; font-size: 1.05rem; }
-.blog-card-body p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+
+.blog-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--green);
+  box-shadow: var(--shadow);
+}
+
+.blog-card img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  width: 100%;
+}
+
+.blog-card-body {
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.blog-card-body h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.blog-card-body p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
 .blog-post-content {
   max-width: 760px;
   margin: 0 auto;
 }
-.blog-post-content img { border-radius: 12px; margin: 20px 0; }
-.blog-post-content h1, h2, h3 { line-height: 1.25; }
+
+.blog-post-content img {
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
 .blog-post-content blockquote {
-  border-left: 3px solid var(--orange);
+  border-left: 3px solid var(--green);
   margin: 16px 0;
   padding-left: 16px;
   color: var(--text-muted);
 }
 
-/* Footer */
+/* --------------------------------------------------------------------------
+   10. FOOTER & SOCIAL LINKS
+   -------------------------------------------------------------------------- */
 .site-footer {
   padding: 28px 0 40px;
   border-top: 1px solid var(--border);
   font-size: 0.85rem;
   color: var(--text-muted);
 }
+
 .footer-inner {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
   flex-wrap: wrap;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  font-weight: 500;
+  transition: color .2s ease;
+}
+
+.social-links a:hover {
+  color: var(--green); /* Green sprinkle on social hover */
 }
