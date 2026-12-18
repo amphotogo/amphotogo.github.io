@@ -1,3 +1,11 @@
+// ============================================================================
+// PORTFOLIO GRID, CATEGORY FILTER & FULLSCREEN MODAL CAROUSEL
+// - Pulls photo rows from Supabase 'portfolio' table
+// - Falls back to sample placeholder photos if the table is empty
+// - Clicking any photo opens the fullscreen modal
+// - Adds 'modal-open' to <body> so the floating green badge hides automatically
+// ============================================================================
+
 (function () {
   const cfg = window.SITE_CONFIG;
   const grid = document.getElementById('portfolioGrid');
@@ -10,6 +18,7 @@
 
   if (!grid) return;
 
+  // Sample fallback data shown only until you insert rows into Supabase
   const fallbackItems = [
     { id: 1, title: "Golden Hour Portrait", category: "Portrait", image_url: "https://picsum.photos/seed/amp1/800/1050", description: "Natural light portrait session." },
     { id: 2, title: "Mountain Mist", category: "Landscape/Nature", image_url: "https://picsum.photos/seed/amp2/800/650", description: "Early morning fog over hills." },
@@ -24,6 +33,7 @@
   let currentCategory = 'All';
   let modalIndex = 0;
 
+  // Fetch portfolio rows from Supabase
   async function loadPortfolio() {
     try {
       const url = `${cfg.supabaseUrl}/rest/v1/portfolio?select=*&order=sort_order.asc,created_at.desc`;
@@ -43,6 +53,7 @@
     applyFilter(currentCategory);
   }
 
+  // Build category filter buttons
   function buildCategories() {
     const cats = ['All', ...cfg.categories];
     catBar.innerHTML = cats.map(c =>
@@ -57,11 +68,13 @@
     });
   }
 
+  // Filter visible photos by chosen category
   function applyFilter(cat) {
     visibleItems = cat === 'All' ? [...allItems] : allItems.filter(i => i.category === cat);
     renderGrid();
   }
 
+  // Render masonry cards
   function renderGrid() {
     if (!visibleItems.length) {
       grid.innerHTML = `<p style="color:var(--text-muted)">No photos in this category yet.</p>`;
@@ -82,18 +95,21 @@
     });
   }
 
+  // Open fullscreen modal
   function openModal(idx) {
     modalIndex = idx;
     updateModal();
     modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open'); // Hides floating green badge
   }
 
+  // Close fullscreen modal
   function closeModal() {
     modal.classList.remove('open');
-    document.body.style.overflow = '';
+    document.body.classList.remove('modal-open'); // Brings floating badge back
   }
 
+  // Update modal photo, title, description, and counter
   function updateModal() {
     if (!visibleItems.length) return;
     if (modalIndex < 0) modalIndex = visibleItems.length - 1;
@@ -106,10 +122,17 @@
     modalCounter.textContent = `${modalIndex + 1} / ${visibleItems.length}`;
   }
 
+  // Modal navigation buttons
   document.getElementById('modalPrev')?.addEventListener('click', (e) => { e.stopPropagation(); modalIndex--; updateModal(); });
   document.getElementById('modalNext')?.addEventListener('click', (e) => { e.stopPropagation(); modalIndex++; updateModal(); });
   document.getElementById('modalClose')?.addEventListener('click', closeModal);
-  modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+  // Clicking dark backdrop closes modal
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // Keyboard support (Escape to close, left/right arrows to navigate)
   document.addEventListener('keydown', (e) => {
     if (!modal.classList.contains('open')) return;
     if (e.key === 'Escape') closeModal();
@@ -117,7 +140,7 @@
     if (e.key === 'ArrowRight') { modalIndex++; updateModal(); }
   });
 
-  // touch swipe
+  // Touch swipe support on mobile
   let touchStartX = 0;
   modal?.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
   modal?.addEventListener('touchend', (e) => {
