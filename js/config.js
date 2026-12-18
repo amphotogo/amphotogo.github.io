@@ -35,8 +35,8 @@ window.SITE_CONFIG = {
 
   // Hero placeholder text
   hero: {
-    title: "amphotogo",
-    subtitle: "Photography portfolio — portraits, nature, and festival stories.",
+    title: "Scroll-stopping portraits and headshots built for creators ready to level up",
+    subtitle: "Editorial portraits and modern headshots for creators growing their social presence.",
     ctaText: "View Portfolio",
     ctaLink: "#portfolio"
   },
