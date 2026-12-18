@@ -31,8 +31,8 @@
   // --------------------------------------------------------------------------
   window.getLogoMarkup = function () {
     return `
-      <img class="brand-logo logo-for-light" src="images/logo-light.png" alt="amphotogo by amrit">
-      <img class="brand-logo logo-for-dark" src="images/logo-dark.png" alt="amphotogo by amrit">
+      <img class="brand-logo logo-for-light" src="images/logo-dark.png" alt="amphotogo by amrit">
+      <img class="brand-logo logo-for-dark" src="images/logo-light.png" alt="amphotogo by amrit">
     `;
   };
 
