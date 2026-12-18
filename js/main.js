@@ -21,10 +21,10 @@
   // Sample fallback data shown only until you insert rows into Supabase
   const fallbackItems = [
     { id: 1, title: "Golden Hour Portrait", category: "Portrait", image_url: "https://picsum.photos/seed/amp1/800/1050", description: "Natural light portrait session." },
-    { id: 2, title: "Mountain Mist", category: "Landscape/Nature", image_url: "https://picsum.photos/seed/amp2/800/650", description: "Early morning fog over hills." },
+    { id: 2, title: "Mountain Mist", category: "Nature", image_url: "https://picsum.photos/seed/amp2/800/650", description: "Early morning fog over hills." },
     { id: 3, title: "Festival Lights", category: "Festival", image_url: "https://picsum.photos/seed/amp3/800/950", description: "Street celebration at dusk." },
     { id: 4, title: "Studio Portrait", category: "Portrait", image_url: "https://picsum.photos/seed/amp4/800/800", description: "Warm editorial lighting." },
-    { id: 5, title: "Coastline", category: "Landscape/Nature", image_url: "https://picsum.photos/seed/amp5/800/1100", description: "Long exposure shoreline." },
+    { id: 5, title: "Coastline", category: "Nature", image_url: "https://picsum.photos/seed/amp5/800/1100", description: "Long exposure shoreline." },
     { id: 6, title: "Drum Circle", category: "Festival", image_url: "https://picsum.photos/seed/amp6/800/620", description: "Documentary festival frame." }
   ];
 
