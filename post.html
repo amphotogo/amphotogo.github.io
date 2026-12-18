@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Post — AMPHOTOGO</title>
+  <title>Post — amphotogo</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="ads/ads.css">
+
+  <!-- Markdown renderer for blog posts -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
+  <!-- HEADER -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">AMPHOTOGO</a>
+      <a class="brand logo-mount" href="index.html"></a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="index.html#portfolio">Portfolio</a>
@@ -24,29 +30,38 @@
     </div>
   </header>
 
+  <!-- BLOG POST CONTENT -->
   <main class="page-section">
     <div class="container">
-      <a href="blog.html" style="color:var(--orange);font-weight:500;">← Back to Blog</a>
+      <a href="blog.html" style="color:var(--green);font-weight:500;">← Back to Blog</a>
       <article class="blog-post-content" id="blogPost" style="margin-top:24px;"></article>
     </div>
   </main>
 
+  <!-- REUSABLE CONTACT SECTION -->
   <div id="contactMount"></div>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> AMPHOTOGO</span>
-      <span><a href="legal.html">Privacy & Terms</a></span>
+      <span>© <span id="year"></span> amphotogo by amrit</span>
+      <div class="social-links" data-social-links></div>
+      <span><a href="legal.html">Privacy &amp; Terms</a></span>
     </div>
   </footer>
 
+  <!-- SCRIPTS -->
   <script src="js/config.js"></script>
   <script src="js/contact.js"></script>
+  <script src="ads/ads-config.js"></script>
   <script>
     window.initTheme();
+    window.mountLogos();
+    window.renderSocialLinks();
     window.renderContactSection(document.getElementById('contactMount'));
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
   <script src="js/blog.js"></script>
+  <script src="js/badge.js"></script>
 </body>
 </html>
