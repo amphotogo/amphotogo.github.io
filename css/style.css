@@ -169,15 +169,28 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
 /* --------------------------------------------------------------------------
    4. HERO SECTION
    -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   4. HERO SECTION
+   Two-column layout on desktop: text left, photo right.
+   Stacks vertically on mobile screens.
+   -------------------------------------------------------------------------- */
 .hero {
-  padding: 58px 0 36px;
+  padding: 56px 0 36px;
   position: relative;
 }
 
 .hero-inner {
   display: grid;
+  grid-template-columns: 1.15fr 0.85fr; /* Text takes slightly more width than photo */
+  align-items: center;
+  gap: 40px;
+  max-width: none;
+}
+
+.hero-copy {
+  display: grid;
   gap: 16px;
-  max-width: 760px;
+  max-width: 620px;
 }
 
 .hero h1 {
@@ -192,7 +205,7 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
   margin: 0;
   font-size: 1.05rem;
   color: var(--text-muted);
-  max-width: 560px;
+  max-width: 540px;
 }
 
 .hero-actions {
@@ -203,35 +216,22 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
   margin-top: 6px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  border: none;
-  cursor: pointer;
-  background: var(--orange);
-  color: #fff;
-  transition: transform .15s ease, background .2s ease, color .2s ease;
+/* Right-side photo container */
+.hero-media {
+  display: flex;
+  justify-content: flex-end;
 }
 
-.btn:hover {
-  background: var(--yellow);
-  color: var(--brown);
-  transform: translateY(-1px);
-}
-
-.btn-green {
-  background: var(--green);
-  color: #fff;
-}
-.btn-green:hover {
-  background: #2a9656;
-  color: #fff;
+.hero-photo {
+  width: 100%;
+  max-width: 440px;
+  height: 520px;            /* Fixed portrait height on desktop */
+  object-fit: cover;        /* Crops nicely without stretching */
+  object-position: center;  /* Change to 'top' if face gets cropped */
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--surface);
 }
 
 /* --------------------------------------------------------------------------
@@ -695,6 +695,21 @@ body.modal-open .booking-blob {
 
   .brand-logo { height: 36px; }
   .hero-logo .brand-logo { height: 54px; }
+
+     /* Stack hero text and photo on mobile */
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-media {
+    justify-content: center;
+  }
+
+  .hero-photo {
+    max-width: 360px;
+    height: 420px;
+  }
 }
 
 @media (max-width: 640px) {
