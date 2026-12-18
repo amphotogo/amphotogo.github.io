@@ -216,6 +216,42 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
   margin-top: 6px;
 }
 
+/* --------------------------------------------------------------------------
+   BUTTONS (capsule style)
+   Used by View Portfolio, Book Your Slot, Send Message, and modal Close.
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  background: var(--orange);
+  color: #fff;
+  transition: transform .15s ease, background .2s ease, color .2s ease;
+}
+
+.btn:hover {
+  background: var(--yellow);
+  color: var(--brown);
+  transform: translateY(-1px);
+}
+
+.btn-green {
+  background: var(--green);
+  color: #fff;
+}
+
+.btn-green:hover {
+  background: #2a9656;
+  color: #fff;
+}
+
 /* Right-side photo container */
 .hero-media {
   display: flex;
