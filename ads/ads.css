@@ -1,6 +1,12 @@
+/* ==========================================================================
+   SIDE AD RAILS (Desktop only)
+   Hidden by default on smaller screens so photos have full room.
+   ========================================================================== */
+
 .ad-rail {
   display: none;
 }
+
 @media (min-width: 1360px) {
   .ad-rail {
     display: flex;
@@ -14,9 +20,13 @@
     z-index: 20;
     pointer-events: auto;
   }
+
   .ad-rail--left { left: 14px; }
   .ad-rail--right { right: 14px; }
+
+  /* Hide completely when disabled or empty */
   .ad-rail[hidden] { display: none !important; }
+
   .ad-slot-box {
     width: 100%;
     padding: 10px;
