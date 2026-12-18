@@ -46,6 +46,6 @@ window.SITE_CONFIG = {
     heading: "Let's work together",
     text: "Have a shoot, collaboration, or question? Send a message below.",
     email: "amphotogo1@gmail.com",
-    location: "India"
+    location: "Hooghly, West Bengal, India"
   }
 };
