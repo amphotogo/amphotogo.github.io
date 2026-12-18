@@ -1,6 +1,11 @@
-// Side ad slots: set enabled to true when you have ad/sponsor code ready.
+// ============================================================================
+// SIDE AD RAILS CONFIGURATION
+// Set enabled: true when you want left/right ad rails to appear on desktop.
+// Paste your HTML (image banner, link, AdSense snippet, etc.) into leftHtml/rightHtml.
+// ============================================================================
+
 window.ADS_CONFIG = {
   enabled: false,
-  leftHtml: "",   // e.g. '<a href="..."><img src="..." alt="Sponsor"></a>'
+  leftHtml: "",   // Example: '<a href="https://example.com"><img src="ad.jpg"></a>'
   rightHtml: ""
 };
