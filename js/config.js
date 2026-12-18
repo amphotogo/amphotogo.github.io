@@ -41,6 +41,20 @@ window.SITE_CONFIG = {
     ctaLink: "#portfolio"
   },
 
+    // --------------------------------------------------------------------------
+  // HERO OFFERINGS TYPING ANIMATION
+  // Edit the list below to change what cycles inside the hero headline.
+  // Each phrase is typed, paused, deleted, then the next one appears.
+  // --------------------------------------------------------------------------
+  heroTyping: {
+    offerings: [
+      "editorial portraits",
+      "modern headshots",
+      "experimental concepts",
+      "fun short-form videos"
+    ]
+  },
+
   // Contact section details
   contact: {
     heading: "Let's work together",
