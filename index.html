@@ -3,20 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AMPHOTOGO — Photography Portfolio</title>
+  <title>amphotogo — Photography Portfolio</title>
+
+  <!-- Poppins font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main styles + side ad rail styles -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="ads/ads.css">
+
+  <style>
+    /* Automatically switch logo wordmark color between Light and Dark mode */
+    .logo-wordmark, .logo-byline { fill: #632713; }
+    html[data-theme="dark"] .logo-wordmark,
+    html[data-theme="dark"] .logo-byline { fill: #FDE3CF; }
+    html[data-theme="dark"] .logo-inner-disc { fill: #0b0b0b; }
+  </style>
 </head>
 <body>
+  <!-- Side ad placeholders (hidden until ads are enabled in ads/ads-config.js) -->
   <div class="ad-rail ad-rail--left" id="adRailLeft" hidden></div>
   <div class="ad-rail ad-rail--right" id="adRailRight" hidden></div>
 
+  <!-- HEADER -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">AMPHOTOGO</a>
+      <!-- Logo mounts here via js/contact.js -->
+      <a class="brand logo-mount" href="index.html"></a>
+
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="#portfolio">Portfolio</a>
@@ -28,16 +44,24 @@
   </header>
 
   <main>
+    <!-- HERO SECTION -->
     <section class="hero">
       <div class="container hero-inner">
-        <h1 id="heroTitle">AMPHOTOGO</h1>
+        <div class="logo-mount hero-logo"></div>
+        <h1 id="heroTitle">amphotogo</h1>
         <p id="heroSubtitle">Photography portfolio — portraits, landscapes, and festival stories.</p>
-        <div>
+
+        <div class="hero-actions">
           <a class="btn" href="#portfolio" id="heroCta">View Portfolio</a>
+          <a class="btn btn-green" href="#contact">Book Your Slot</a>
         </div>
+
+        <!-- Social links -->
+        <div class="social-links" data-social-links style="margin-top:10px;"></div>
       </div>
     </section>
 
+    <!-- PORTFOLIO GRID + CATEGORIES -->
     <section id="portfolio" class="page-section">
       <div class="container">
         <div class="category-bar" id="categoryBar"></div>
@@ -45,56 +69,75 @@
       </div>
     </section>
 
+    <!-- REUSABLE CONTACT SECTION MOUNT -->
     <div id="contactMount"></div>
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> AMPHOTOGO</span>
-      <span><a href="legal.html">Privacy & Terms</a></span>
+      <span>© <span id="year"></span> amphotogo by amrit</span>
+      <div class="social-links" data-social-links></div>
+      <span><a href="legal.html">Privacy &amp; Terms</a></span>
     </div>
   </footer>
 
-  <div class="modal" id="photoModal" role="dialog" aria-modal="true">
-    <div class="modal-content">
-      <button class="modal-close" id="modalClose" type="button">×</button>
-      <div class="modal-stage">
-        <button class="modal-nav prev" id="modalPrev" type="button">‹</button>
-        <img id="modalImage" src="" alt="">
-        <button class="modal-nav next" id="modalNext" type="button">›</button>
-      </div>
-      <div class="modal-caption">
-        <div>
-          <strong id="modalTitle"></strong>
-          <div id="modalDesc" style="opacity:.8;font-size:.85rem;"></div>
-        </div>
-        <div class="modal-counter" id="modalCounter"></div>
+  <!-- ================================================================
+       FULLSCREEN PHOTO MODAL (RESPONSIVE)
+       Covers the entire screen. Close button, arrows, counter, caption.
+       ================================================================ -->
+  <div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <!-- Top bar with photo counter and clear Close button -->
+    <div class="modal-topbar">
+      <div class="modal-counter" id="modalCounter"></div>
+      <button class="modal-close" id="modalClose" type="button">✕ Close</button>
+    </div>
+
+    <!-- Fullscreen image stage -->
+    <div class="modal-stage">
+      <button class="modal-nav prev" id="modalPrev" type="button" aria-label="Previous photo">‹</button>
+      <img id="modalImage" src="" alt="">
+      <button class="modal-nav next" id="modalNext" type="button" aria-label="Next photo">›</button>
+    </div>
+
+    <!-- Bottom caption bar -->
+    <div class="modal-caption">
+      <div>
+        <div class="modal-caption-title" id="modalTitle"></div>
+        <div class="modal-caption-desc" id="modalDesc"></div>
       </div>
     </div>
   </div>
 
+  <!-- SCRIPTS -->
   <script src="js/config.js"></script>
   <script src="js/contact.js"></script>
   <script src="ads/ads-config.js"></script>
   <script>
     window.initTheme();
+    window.mountLogos();
+    window.renderSocialLinks();
     window.renderContactSection(document.getElementById('contactMount'));
     document.getElementById('year').textContent = new Date().getFullYear();
-    // hero text from config
+
+    // Hero text from config
     if (window.SITE_CONFIG.hero) {
       document.getElementById('heroTitle').textContent = window.SITE_CONFIG.hero.title;
       document.getElementById('heroSubtitle').textContent = window.SITE_CONFIG.hero.subtitle;
       document.getElementById('heroCta').textContent = window.SITE_CONFIG.hero.ctaText;
     }
-    // side ad rails (only if enabled)
+
+    // Side ad rails if enabled later
     if (window.ADS_CONFIG && window.ADS_CONFIG.enabled) {
       const l = document.getElementById('adRailLeft');
       const r = document.getElementById('adRailRight');
       l.innerHTML = `<div class="ad-slot-box">${window.ADS_CONFIG.leftHtml || 'Ad slot'}</div>`;
       r.innerHTML = `<div class="ad-slot-box">${window.ADS_CONFIG.rightHtml || 'Ad slot'}</div>`;
-      l.hidden = false; r.hidden = false;
+      l.hidden = false;
+      r.hidden = false;
     }
   </script>
   <script src="js/main.js"></script>
+  <script src="js/badge.js"></script>
 </body>
 </html>
