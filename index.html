@@ -129,12 +129,7 @@
     window.renderContactSection(document.getElementById('contactMount'));
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Hero text from config
-    if (window.SITE_CONFIG.hero) {
-      document.getElementById('heroTitle').textContent = window.SITE_CONFIG.hero.title;
-      document.getElementById('heroSubtitle').textContent = window.SITE_CONFIG.hero.subtitle;
-      document.getElementById('heroCta').textContent = window.SITE_CONFIG.hero.ctaText;
-    }
+
 
     // Side ad rails if enabled later
     if (window.ADS_CONFIG && window.ADS_CONFIG.enabled) {
