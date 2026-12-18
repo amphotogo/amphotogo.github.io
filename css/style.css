@@ -1,27 +1,17 @@
 /* ==========================================================================
    AMPHOTOGO MAIN STYLESHEET
-   Sections:
    1. Color variables & Light/Dark theme tokens
    2. Base layout & typography
-   3. Header, Logo & Navigation
+   3. Header, Logo & Mobile Hamburger Navigation
    4. Hero section
    5. Category filter & Masonry portfolio grid
-   6. FULLSCREEN Photo Modal (carousel)
-   7. Floating draggable green "BOOK YOUR SLOT NOW" badge
+   6. Fullscreen Photo Modal
+   7. Floating draggable green "BOOK YOUR SLOT NOW" blob
    8. Contact section & form
    9. Blog & Legal pages
-   10. Footer & Social links
+   10. Footer & Social icon links
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. COLOR VARIABLES & THEME TOKENS
-   Your brand palette:
-   - Orange #EC6426 (primary accent)
-   - Yellow #F8A91F (secondary accent)
-   - Cream  #FDE3CF (light background / dark text)
-   - Brown  #632713 (dark background / light text)
-   - Green  #34B369 (sprinkled accent + floating booking badge)
-   -------------------------------------------------------------------------- */
 :root {
   --orange: #EC6426;
   --yellow: #F8A91F;
@@ -29,7 +19,6 @@
   --brown: #632713;
   --green: #34b369;
 
-  /* Light theme defaults */
   --bg: #FDE3CF;
   --surface: #FFF0E2;
   --surface-muted: rgba(99, 39, 19, 0.06);
@@ -39,7 +28,6 @@
   --shadow: 0 12px 32px rgba(99, 39, 19, 0.14);
 }
 
-/* Dark theme overrides (activated by data-theme="dark" on <html>) */
 html[data-theme="dark"] {
   --bg: #632713;
   --surface: #4d1e0e;
@@ -50,9 +38,6 @@ html[data-theme="dark"] {
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
-/* --------------------------------------------------------------------------
-   2. BASE LAYOUT & TYPOGRAPHY
-   -------------------------------------------------------------------------- */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
@@ -66,10 +51,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Lock background scroll when the fullscreen modal is open */
-body.modal-open {
-  overflow: hidden;
-}
+body.modal-open { overflow: hidden; }
 
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
@@ -92,49 +74,47 @@ img { max-width: 100%; display: block; }
 }
 
 .header-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 0;
+  padding: 10px 0;
 }
 
-/* Brand / Logo wrapper */
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
 
-/* Inline SVG logo scales smoothly in header */
+/* Logo image sizing */
 .brand-logo {
-  height: 40px;
+  height: 42px;
   width: auto;
   display: block;
 }
 
-/* Large logo used in hero area */
-.hero-logo {
-  height: 64px;
+.hero-logo .brand-logo {
+  height: 66px;
   width: auto;
-  margin-bottom: 6px;
 }
 
-/* Navigation links */
+/* Show the right logo PNG based on Light/Dark theme */
+.logo-for-dark { display: none; }
+html[data-theme="dark"] .logo-for-light { display: none; }
+html[data-theme="dark"] .logo-for-dark { display: block; }
+
 .nav-links {
   display: flex;
   align-items: center;
   gap: 18px;
   font-size: 0.92rem;
   font-weight: 500;
-  flex-wrap: wrap;
 }
 
-.nav-links a:hover {
-  color: var(--green); /* Green sprinkle on nav hover */
-}
+.nav-links a:hover { color: var(--green); }
 
-/* Theme toggle button */
 .theme-toggle {
   border: 1px solid var(--border);
   background: var(--surface);
@@ -146,16 +126,51 @@ img { max-width: 100%; display: block; }
   font-weight: 500;
   transition: border-color .2s ease, color .2s ease;
 }
+
 .theme-toggle:hover {
   border-color: var(--green);
   color: var(--green);
+}
+
+/* Hamburger button (hidden on desktop, visible on mobile) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* --------------------------------------------------------------------------
    4. HERO SECTION
    -------------------------------------------------------------------------- */
 .hero {
-  padding: 64px 0 40px;
+  padding: 58px 0 36px;
   position: relative;
 }
 
@@ -188,7 +203,6 @@ img { max-width: 100%; display: block; }
   margin-top: 6px;
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -204,6 +218,7 @@ img { max-width: 100%; display: block; }
   color: #fff;
   transition: transform .15s ease, background .2s ease, color .2s ease;
 }
+
 .btn:hover {
   background: var(--yellow);
   color: var(--brown);
@@ -222,9 +237,7 @@ img { max-width: 100%; display: block; }
 /* --------------------------------------------------------------------------
    5. CATEGORY FILTER & MASONRY PORTFOLIO GRID
    -------------------------------------------------------------------------- */
-.page-section {
-  padding: 40px 0;
-}
+.page-section { padding: 40px 0; }
 
 .category-bar {
   display: flex;
@@ -251,14 +264,12 @@ img { max-width: 100%; display: block; }
   color: var(--green);
 }
 
-/* Active category uses the new green #34b369 */
 .category-btn.active {
   background: var(--green);
   border-color: var(--green);
   color: #fff;
 }
 
-/* Varied-height masonry columns */
 .masonry {
   columns: 3 280px;
   column-gap: 18px;
@@ -279,14 +290,10 @@ img { max-width: 100%; display: block; }
 .card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow);
-  border-color: var(--green); /* Green highlight on hover */
+  border-color: var(--green);
 }
 
-.card img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
+.card img { width: 100%; height: auto; display: block; }
 
 .card-overlay {
   padding: 12px 14px;
@@ -298,14 +305,12 @@ img { max-width: 100%; display: block; }
 .card-title { font-weight: 600; font-size: 0.95rem; }
 .card-meta {
   font-size: 0.78rem;
-  color: var(--green); /* Green category label */
+  color: var(--green);
   font-weight: 500;
 }
 
 /* --------------------------------------------------------------------------
-   6. FULLSCREEN PHOTO MODAL (RESPONSIVE)
-   Covers entire screen when a photo is clicked.
-   Includes clear Close button, prev/next arrows, caption bar, swipe support.
+   6. FULLSCREEN PHOTO MODAL
    -------------------------------------------------------------------------- */
 .modal {
   position: fixed;
@@ -325,7 +330,6 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
 }
 
-/* Top bar inside fullscreen modal */
 .modal-topbar {
   position: relative;
   z-index: 210;
@@ -343,7 +347,6 @@ img { max-width: 100%; display: block; }
   letter-spacing: 0.04em;
 }
 
-/* Clear, easy-to-tap Close button */
 .modal-close {
   background: rgba(253, 227, 207, 0.16);
   border: 1px solid rgba(253, 227, 207, 0.3);
@@ -359,13 +362,13 @@ img { max-width: 100%; display: block; }
   gap: 6px;
   transition: background .2s ease, border-color .2s ease;
 }
+
 .modal-close:hover {
   background: var(--green);
   border-color: var(--green);
   color: #fff;
 }
 
-/* Fullscreen stage that holds the image */
 .modal-stage {
   position: relative;
   flex: 1;
@@ -383,11 +386,10 @@ img { max-width: 100%; display: block; }
   height: 100%;
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain; /* Shows the entire photo without cropping */
+  object-fit: contain;
   border-radius: 6px;
 }
 
-/* Left / Right carousel arrows */
 .modal-nav {
   position: absolute;
   top: 50%;
@@ -407,6 +409,7 @@ img { max-width: 100%; display: block; }
   justify-content: center;
   transition: background .2s ease, transform .15s ease;
 }
+
 .modal-nav:hover {
   background: var(--green);
   border-color: var(--green);
@@ -414,7 +417,6 @@ img { max-width: 100%; display: block; }
 .modal-nav.prev { left: 16px; }
 .modal-nav.next { right: 16px; }
 
-/* Caption bar pinned along the bottom */
 .modal-caption {
   position: relative;
   z-index: 210;
@@ -440,41 +442,21 @@ img { max-width: 100%; display: block; }
   color: #FDE3CF;
 }
 
-/* Mobile adjustments for fullscreen modal */
-@media (max-width: 640px) {
-  .modal-stage {
-    padding: 8px 14px;
-  }
-  .modal-nav {
-    width: 40px;
-    height: 40px;
-    font-size: 1.3rem;
-  }
-  .modal-nav.prev { left: 8px; }
-  .modal-nav.next { right: 8px; }
-  .modal-caption {
-    padding: 12px 16px 16px;
-  }
-}
-
 /* --------------------------------------------------------------------------
-   7. FLOATING DRAGGABLE GREEN BOOKING BADGE
-   Irregular organic circle with stacked white text:
-   BOOK / YOUR / SLOT / NOW
-   Can be dragged with mouse or finger; hides automatically when modal is open.
+   7. FLOATING DRAGGABLE GREEN BOOKING BLOB
+   Bigger, organic shape that morphs + floats/breathes.
    -------------------------------------------------------------------------- */
 .booking-blob {
   position: fixed;
-  top: 78%;
-  left: 82%;
-  width: 94px;
-  height: 94px;
+  top: 72%;
+  left: 80%;
+  width: 124px;
+  height: 124px;
   z-index: 90;
   background: var(--green);
-  /* Irregular organic circular shape (not a perfect circle) */
   border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%;
-  border: 2px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 10px 24px rgba(52, 179, 105, 0.42);
+  border: 2px solid rgba(255, 255, 255, 0.48);
+  box-shadow: 0 12px 28px rgba(52, 179, 105, 0.45);
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -483,53 +465,53 @@ img { max-width: 100%; display: block; }
   text-align: center;
   cursor: grab;
   user-select: none;
-  touch-action: none; /* Allows smooth finger dragging without scrolling page */
-  transition: opacity .25s ease, transform .25s ease;
-  animation: blobFloat 3.6s ease-in-out infinite;
+  touch-action: none;
+  transition: opacity .25s ease, transform .25s ease, box-shadow .25s ease;
+  animation:
+    blobShape 8s ease-in-out infinite,
+    blobFloatBreath 3.8s ease-in-out infinite;
 }
 
-.booking-blob:active {
-  cursor: grabbing;
-}
+.booking-blob:active { cursor: grabbing; }
 
 .booking-blob.is-dragging {
   animation: none;
-  transform: scale(1.06);
-  box-shadow: 0 14px 30px rgba(52, 179, 105, 0.55);
+  transform: scale(1.08);
+  box-shadow: 0 16px 34px rgba(52, 179, 105, 0.58);
 }
 
-/* Stacked white lines of text inside the blob */
 .booking-blob span {
   display: block;
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.16;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #ffffff;
   pointer-events: none;
 }
 
-/* Hide the floating badge whenever the fullscreen modal is active */
 body.modal-open .booking-blob {
   opacity: 0;
   pointer-events: none;
   transform: scale(0.75);
 }
 
-/* Gentle floating animation while idle */
-@keyframes blobFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(-3deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(3deg);
-  }
+/* Morphing organic shape animation */
+@keyframes blobShape {
+  0%, 100% { border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%; }
+  33%      { border-radius: 58% 42% 46% 54% / 55% 48% 52% 45%; }
+  66%      { border-radius: 42% 58% 52% 48% / 44% 56% 44% 56%; }
+}
+
+/* Gentle floating + breathing scale animation */
+@keyframes blobFloatBreath {
+  0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+  50%      { transform: translateY(-10px) rotate(3deg) scale(1.05); }
 }
 
 /* --------------------------------------------------------------------------
    8. CONTACT SECTION & FORM
-   Reusable section rendered on every page right before the footer.
    -------------------------------------------------------------------------- */
 .contact-section {
   padding: 64px 0;
@@ -543,18 +525,10 @@ body.modal-open .booking-blob {
   gap: 32px;
 }
 
-.contact-info h2 {
-  margin-top: 0;
-}
+.contact-info h2 { margin-top: 0; }
+.contact-info p { color: var(--text-muted); }
 
-.contact-info p {
-  color: var(--text-muted);
-}
-
-.contact-form {
-  display: grid;
-  gap: 12px;
-}
+.contact-form { display: grid; gap: 12px; }
 
 .contact-form input,
 .contact-form textarea {
@@ -569,7 +543,6 @@ body.modal-open .booking-blob {
   transition: border-color .2s ease, box-shadow .2s ease;
 }
 
-/* Green sprinkle on form focus */
 .contact-form input:focus,
 .contact-form textarea:focus {
   outline: none;
@@ -626,16 +599,8 @@ body.modal-open .booking-blob {
   gap: 8px;
 }
 
-.blog-card-body h3 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-.blog-card-body p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
+.blog-card-body h3 { margin: 0; font-size: 1.05rem; }
+.blog-card-body p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
 
 .blog-post-content {
   max-width: 760px;
@@ -655,7 +620,7 @@ body.modal-open .booking-blob {
 }
 
 /* --------------------------------------------------------------------------
-   10. FOOTER & SOCIAL LINKS
+   10. FOOTER & SOCIAL ICON LINKS
    -------------------------------------------------------------------------- */
 .site-footer {
   padding: 28px 0 40px;
@@ -675,15 +640,71 @@ body.modal-open .booking-blob {
 .social-links {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
-.social-links a {
-  font-weight: 500;
-  transition: color .2s ease;
+.social-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .2s ease, color .2s ease, border-color .2s ease, background .2s ease;
 }
 
-.social-links a:hover {
-  color: var(--green); /* Green sprinkle on social hover */
+.social-icon:hover {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   11. MOBILE RESPONSIVE & HAMBURGER MENU
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    z-index: 60;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .brand-logo { height: 36px; }
+  .hero-logo .brand-logo { height: 54px; }
+}
+
+@media (max-width: 640px) {
+  .modal-stage { padding: 8px 14px; }
+  .modal-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+  }
+  .modal-nav.prev { left: 8px; }
+  .modal-nav.next { right: 8px; }
+  .modal-caption { padding: 12px 16px 16px; }
 }
