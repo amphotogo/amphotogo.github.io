@@ -1,7 +1,8 @@
 // ============================================================================
-// HERO HEADLINE TYPING ANIMATION
-// Cycles through the offerings list in js/config.js.
-// Only updates the #typingText span, so the subheader and buttons stay intact.
+// HERO HEADLINE FLIP ANIMATION
+// Cycles through offerings in js/config.js.
+// Each phrase flips/fades out, swaps to the next phrase, flips/fades in,
+// then stays on screen long enough to read comfortably.
 // ============================================================================
 
 (function () {
@@ -11,53 +12,45 @@
 
   const items = cfg.heroTyping.offerings;
 
-  // If the visitor prefers reduced motion, just show the first offering statically
+  // Show the first offering immediately
+  typingEl.textContent = items[0];
+
+  // If the visitor prefers reduced motion, keep the first phrase static
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    typingEl.textContent = items[0];
     return;
   }
 
-  let itemIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
+  let index = 0;
 
-  // Typing speeds (milliseconds)
-  const TYPE_SPEED = 65;      // Speed per character while typing
-  const DELETE_SPEED = 32;    // Speed per character while deleting
-  const PAUSE_AFTER_WORD = 1800; // Pause when a full phrase is typed
-  const PAUSE_BEFORE_NEXT = 350; // Short pause before typing the next phrase
+  // Timing controls (milliseconds) — tweak these if you want it slower/faster
+  const HOLD_TIME = 3400;  // How long each phrase stays fully visible
+  const EXIT_TIME = 480;   // Must match the CSS exit transition (480ms)
 
-  function tick() {
-    const currentWord = items[itemIndex];
+  function cycle() {
+    // 1. Flip/fade the current phrase out
+    typingEl.classList.add('is-out');
 
-    if (!isDeleting) {
-      // Typing forward one character at a time
-      charIndex++;
-      typingEl.textContent = currentWord.slice(0, charIndex);
+    // 2. Once it has faded out, swap to the next phrase and reset it below
+    setTimeout(() => {
+      index = (index + 1) % items.length;
 
-      if (charIndex === currentWord.length) {
-        // Whole phrase typed: pause so visitors can read it
-        isDeleting = true;
-        setTimeout(tick, PAUSE_AFTER_WORD);
-        return;
-      }
-      setTimeout(tick, TYPE_SPEED);
-    } else {
-      // Deleting backward one character at a time
-      charIndex--;
-      typingEl.textContent = currentWord.slice(0, charIndex);
+      typingEl.classList.remove('is-out');
+      typingEl.classList.add('is-in');
+      typingEl.textContent = items[index];
 
-      if (charIndex === 0) {
-        // Move to next offering phrase
-        isDeleting = false;
-        itemIndex = (itemIndex + 1) % items.length;
-        setTimeout(tick, PAUSE_BEFORE_NEXT);
-        return;
-      }
-      setTimeout(tick, DELETE_SPEED);
-    }
+      // Force browser reflow so the upcoming enter transition plays
+      void typingEl.offsetWidth;
+
+      // 3. Flip/fade the new phrase in
+      requestAnimationFrame(() => {
+        typingEl.classList.remove('is-in');
+      });
+
+      // 4. Hold it on screen, then repeat
+      setTimeout(cycle, HOLD_TIME);
+    }, EXIT_TIME);
   }
 
-  // Start with the first offering typed out after a brief delay
-  setTimeout(tick, 400);
+  // Wait out the first phrase's hold time before starting the cycle
+  setTimeout(cycle, HOLD_TIME);
 })();
