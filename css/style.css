@@ -15,12 +15,13 @@
 :root {
   --orange: #EC6426;
   --yellow: #F8A91F;
-  --cream: #FDE3CF;
+  --cream: #F5EDE3;
   --brown: #632713;
   --green: #34b369;
 
-  --bg: #FDE3CF;
-  --surface: #FFF0E2;
+  /* Light theme base matched to the warm backdrop of the hero portrait */
+  --bg: #F5EDE3;
+  --surface: #FBF7F2;
   --surface-muted: rgba(99, 39, 19, 0.06);
   --text: #632713;
   --text-muted: rgba(99, 39, 19, 0.72);
@@ -305,14 +306,14 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
 
 .hero-photo {
   width: 100%;
-  max-width: 440px;
-  height: 520px;            /* Fixed portrait height on desktop */
-  object-fit: cover;        /* Crops nicely without stretching */
-  object-position: center;  /* Change to 'top' if face gets cropped */
-  border-radius: 22px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  background: var(--surface);
+  max-width: 460px;
+  aspect-ratio: 1 / 1;      /* Keeps the 1600x1600 square proportion */
+  height: auto;
+  object-fit: cover;
+  border-radius: 50%;       /* Clips cleanly to the circular portrait */
+  border: none;             /* Removes the rectangular frame border */
+  box-shadow: none;         /* Removes the card shadow */
+  background: transparent;  /* No rectangular background box behind it */
 }
 
 /* --------------------------------------------------------------------------
@@ -787,9 +788,9 @@ body.modal-open .booking-blob {
     justify-content: center;
   }
 
-  .hero-photo {
-    max-width: 360px;
-    height: 420px;
+    .hero-photo {
+    max-width: 320px;
+    height: auto;
   }
 }
 
