@@ -40,7 +40,7 @@
       const res = await fetch(url, {
         headers: {
           apikey: cfg.supabaseKey,
-          Authorization: `Bearer ${cfg.supabaseKey}`
+          
         }
       });
       if (!res.ok) throw new Error('Supabase fetch failed');
