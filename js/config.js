@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
   formspreeEndpoint: "https://formspree.io/f/mbgyajyo",
 
   // Portfolio category buttons (must match 'category' values in Supabase)
-  categories: ["Portrait", "Nature", "Festival"],
+  categories: ["Portrait", "Nature", "Experimental", "Festival"],
 
   // Social links — all use /amphotogo
   socials: [
