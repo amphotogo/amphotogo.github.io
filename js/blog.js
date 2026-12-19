@@ -8,7 +8,7 @@
     const res = await fetch(url, {
       headers: {
         apikey: cfg.supabaseKey,
-        Authorization: `Bearer ${cfg.supabaseKey}`
+        
       }
     });
     if (!res.ok) throw new Error('Failed to load posts');
