@@ -941,6 +941,31 @@ body.modal-open .booking-blob {
   .greeting-text {
     font-size: 1.48rem;
   }
+
+     /* Mobile-only: Horizontal swipeable category bar */
+  .category-bar {
+    flex-wrap: nowrap;              /* Keep all category pills on one row */
+    overflow-x: auto;               /* Allow horizontal scrolling/swiping */
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; /* Smooth momentum scroll on iOS */
+    scrollbar-width: none;          /* Hide scrollbar in Firefox */
+    -ms-overflow-style: none;       /* Hide scrollbar in older Edge/IE */
+    padding-bottom: 6px;            /* Slight breathing room for touch & shadows */
+    margin-right: -16px;            /* Let pills bleed to the screen edge */
+    padding-right: 16px;            /* Keeps last pill from touching the edge */
+    scroll-snap-type: x proximity;  /* Gentle snapping when swiping */
+  }
+
+  /* Hide scrollbar on Chrome / Safari / Android WebView */
+  .category-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-btn {
+    flex: 0 0 auto;                 /* Prevent buttons from shrinking/squishing */
+    white-space: nowrap;            /* Never wrap text inside a pill */
+    scroll-snap-align: start;       /* Align pills nicely when snapping */
+  }
 }
 
 @media (max-width: 640px) {
