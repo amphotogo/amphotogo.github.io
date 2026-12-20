@@ -178,18 +178,30 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
   position: relative;
 }
 
+/* Desktop hero: Text on LEFT, Photo on RIGHT */
 .hero-inner {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr; /* Text takes slightly more width than photo */
+  grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
   gap: 40px;
   max-width: none;
 }
 
 .hero-copy {
+  order: 1; /* Always first (left) on desktop */
   display: grid;
   gap: 16px;
   max-width: 620px;
+}
+
+.hero-media {
+  order: 2; /* Always second (right) on desktop */
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: 0;
+  overflow: visible;
 }
 
 .hero h1 {
@@ -269,22 +281,18 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
    - Overlaps and protrudes outside the rounded portrait
    - Eases in on every page refresh, then runs a subtle breathing motion
    ========================================================================== */
-.hero-media {
-  position: relative;
-  overflow: visible; /* Allows the greeting to stick out past the portrait */
-}
 
 .hero-greeting {
   position: absolute;
-  top: -14px;          /* Protrudes above the circle */
-  left: -28px;         /* Protrudes to the left of the circle */
+  top: -6px;          /* was -12px — brings it down closer to the curved top edge */
+  left: -8px;         /* was -24px — pulls the block right, closer to the circle */
   z-index: 6;
   display: inline-flex;
   align-items: flex-start;
   gap: 2px;
-  pointer-events: none; /* Never blocks clicks/dragging */
+  pointer-events: none;
   transform: rotate(-8deg);
-  color: #EC6426;       /* Brand orange in light mode */
+  color: #EC6426;
 }
 
 html[data-theme="dark"] .hero-greeting {
@@ -308,12 +316,12 @@ html[data-theme="dark"] .hero-greeting {
 }
 
 .greeting-arrow {
-  width: 58px;
-  height: 52px;
+  width: 46px;        /* was 56px — reduces the gap between text and photo */
+  height: 42px;
   flex-shrink: 0;
-  margin-top: 14px;
+  margin-top: 10px;
   overflow: visible;
-  filter: drop-shadow(0 2px 4px rgba(99, 39, 19, 0.16));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.16));
 }
 
 .greeting-arrow .arrow-line {
@@ -889,20 +897,44 @@ body.modal-open .booking-blob {
 
   .brand-logo { height: 36px; }
   .hero-logo .brand-logo { height: 54px; }
+}
 
-     /* Stack hero text and photo on mobile */
+@media (max-width: 768px) {
+  /* Mobile hero: Single column, Photo on TOP, Text BELOW */
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
   .hero-media {
-    justify-content: center;
+    order: 1; /* Photo comes FIRST on mobile */
+    margin: 0 auto; /* Centered */
+    padding-top: 14px;
   }
 
-    .hero-photo {
+  .hero-copy {
+    order: 2; /* Text comes SECOND on mobile */
+    max-width: 100%;
+  }
+
+  .hero-photo {
     max-width: 320px;
     height: auto;
+  }
+
+   .hero-greeting {
+    top: -10px;
+    left: -2px;
+  }
+
+  .greeting-arrow {
+    width: 38px;
+    height: 34px;
+    margin-top: 8px;
+  }
+
+  .greeting-text {
+    font-size: 1.48rem;
   }
 }
 
