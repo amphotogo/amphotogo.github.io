@@ -49,7 +49,7 @@ window.SITE_CONFIG = {
   heroTyping: {
     offerings: [
       "editorial portrait shoot",
-      "modern headshots",
+      "modern headshot photoshoots",
       "experimental concept shoot",
       "fun short-form videos"
     ]
