@@ -821,7 +821,98 @@ body.modal-open .booking-blob {
   padding-left: 16px;
   color: var(--text-muted);
 }
+/* ==========================================================================
+   HERO TESTIMONIALS (sleek horizontal scroll strip)
+   Sits under hero CTA buttons, replaces the old hero social icons.
+   ========================================================================== */
+.hero-testimonials {
+  position: relative;
+  margin-top: 14px;
+  max-width: 620px;
+}
 
+/* Soft fade on the right edge hinting that more cards can be swiped */
+.hero-testimonials::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--bg));
+}
+
+.testimonials-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;       /* Hide scrollbar on Firefox */
+  -ms-overflow-style: none;    /* Hide scrollbar on older Edge */
+  padding: 2px 28px 4px 0;     /* Keeps last card clear of the right fade */
+}
+
+.testimonials-track::-webkit-scrollbar {
+  display: none;               /* Hide scrollbar on Chrome/Safari/Android */
+}
+
+.testimonial-card {
+  flex: 0 0 auto;
+  width: min(285px, 78vw);
+  scroll-snap-align: start;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green); /* Subtle brand green accent */
+  transition: border-color .2s ease;
+}
+
+.testimonial-card:hover {
+  border-color: var(--green);
+}
+
+.testimonial-stars {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  margin-bottom: 4px;
+  line-height: 1;
+}
+
+.testimonial-quote {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.testimonial-author {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.testimonial-role {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Mobile fine-tuning */
+@media (max-width: 768px) {
+  .hero-testimonials {
+    max-width: 100%;
+  }
+
+  .testimonial-card {
+    width: min(270px, 82vw);
+  }
+}
 /* --------------------------------------------------------------------------
    10. FOOTER & SOCIAL ICON LINKS
    -------------------------------------------------------------------------- */
