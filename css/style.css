@@ -178,29 +178,30 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
   position: relative;
 }
 
-/* Desktop hero: Text on LEFT, Photo on RIGHT */
+/* Desktop hero: Text LEFT (copy), Photo RIGHT (media) */
 .hero-inner {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
+  grid-template-areas: "copy media";
   align-items: center;
   gap: 40px;
   max-width: none;
 }
 
 .hero-copy {
-  order: 1; /* Always first (left) on desktop */
+  grid-area: copy;
   display: grid;
   gap: 16px;
   max-width: 620px;
 }
 
 .hero-media {
-  order: 2; /* Always second (right) on desktop */
+  grid-area: media;
   position: relative;
   width: fit-content;
   max-width: 100%;
-  margin-left: auto;
-  margin-right: 0;
+  justify-self: end;   /* Pushes the photo to the right side of its column */
+  margin: 0;
   overflow: visible;
 }
 
@@ -903,17 +904,21 @@ body.modal-open .booking-blob {
   /* Mobile hero: Single column, Photo on TOP, Text BELOW */
   .hero-inner {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "media"
+      "copy";
     gap: 28px;
   }
 
   .hero-media {
-    order: 1; /* Photo comes FIRST on mobile */
-    margin: 0 auto; /* Centered */
+    grid-area: media;
+    justify-self: center;
+    margin: 0 auto;
     padding-top: 14px;
   }
 
   .hero-copy {
-    order: 2; /* Text comes SECOND on mobile */
+    grid-area: copy;
     max-width: 100%;
   }
 
