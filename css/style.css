@@ -262,6 +262,118 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
         min-height: 4.2em;
      }
    }
+
+/* ==========================================================================
+   HERO GREETING OVERLAY ("Hi! I'm Amrit" + hand-drawn arrow)
+   - Font Caveat is scoped ONLY to .greeting-text (rest of site stays Poppins)
+   - Overlaps and protrudes outside the rounded portrait
+   - Eases in on every page refresh, then runs a subtle breathing motion
+   ========================================================================== */
+.hero-media {
+  position: relative;
+  overflow: visible; /* Allows the greeting to stick out past the portrait */
+}
+
+.hero-greeting {
+  position: absolute;
+  top: -14px;          /* Protrudes above the circle */
+  left: -28px;         /* Protrudes to the left of the circle */
+  z-index: 6;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2px;
+  pointer-events: none; /* Never blocks clicks/dragging */
+  transform: rotate(-8deg);
+  color: #EC6426;       /* Brand orange in light mode */
+}
+
+html[data-theme="dark"] .hero-greeting {
+  color: #F8A91F;       /* Brighter yellow-orange in dark mode */
+}
+
+.greeting-text {
+  font-family: 'Caveat', cursive; /* Applied ONLY here */
+  font-size: clamp(1.55rem, 3.4vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 2px 10px 4px 6px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); /* Soft readable backing */
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(99, 39, 19, 0.12);
+  /* Ease into scene on every refresh, then tiny breathing animation */
+  animation:
+    greetingEnter 560ms cubic-bezier(0.22, 1.35, 0.36, 1) both,
+    greetingBreathe 4.2s ease-in-out 650ms infinite;
+}
+
+.greeting-arrow {
+  width: 58px;
+  height: 52px;
+  flex-shrink: 0;
+  margin-top: 14px;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px rgba(99, 39, 19, 0.16));
+}
+
+.greeting-arrow .arrow-line {
+  stroke-dasharray: 75;
+  stroke-dashoffset: 75;
+  animation: drawArrow 580ms cubic-bezier(0.22, 1, 0.36, 1) 160ms forwards;
+}
+
+.greeting-arrow .arrow-head {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: drawArrow 300ms ease-out 620ms forwards;
+}
+
+/* Entrance on refresh */
+@keyframes greetingEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Very tiny breathing/bobbing once settled */
+@keyframes greetingBreathe {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.015);
+  }
+}
+
+@keyframes drawArrow {
+  to { stroke-dashoffset: 0; }
+}
+  /* Put photo first on mobile */
+  .hero-media {
+    order: -1;
+    justify-content: center;
+    padding-top: 10px; /* Gives room for protruding greeting above circle */
+  }
+
+  .hero-greeting {
+    top: -18px;
+    left: -6px;        /* Sticks out to the left without clipping off-screen */
+  }
+
+  .greeting-text {
+    font-size: 1.5rem;
+  }
+
+  .greeting-arrow {
+    width: 44px;
+    height: 40px;
+    margin-top: 10px;
+  }
 /* --------------------------------------------------------------------------
    BUTTONS (capsule style)
    Used by View Portfolio, Book Your Slot, Send Message, and modal Close.
