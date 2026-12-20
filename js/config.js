@@ -55,6 +55,28 @@ window.SITE_CONFIG = {
     ]
   },
 
+    // --------------------------------------------------------------------------
+  // HERO TESTIMONIALS (horizontally scrollable strip under hero buttons)
+  // Edit these quotes anytime; the design updates automatically.
+  // --------------------------------------------------------------------------
+  testimonials: [
+    {
+      quote: "Made me feel completely at ease and delivered headshots that actually look like me.",
+      author: "Ananya R.",
+      role: "Creator"
+    },
+    {
+      quote: "Captured the energy of our festival so naturally. Fast turnaround and zero fuss.",
+      author: "Karthik M.",
+      role: "Festival Organizer"
+    },
+    {
+      quote: "Editorial portraits that elevated our entire brand launch.",
+      author: "Rohan S.",
+      role: "Product Brand"
+    }
+  ],
+  
   // Contact section details
   contact: {
     heading: "Let's work together",
