@@ -1,9 +1,8 @@
 // ============================================================================
 // PORTFOLIO GRID, CATEGORY FILTER & FULLSCREEN MODAL CAROUSEL
-// - Pulls photo rows from Supabase 'portfolio' table
-// - Falls back to sample placeholder photos if the table is empty
-// - Clicking any photo opens the fullscreen modal
-// - Adds 'modal-open' to <body> so the floating green badge hides automatically
+// - Pulls photo rows from Supabase 'portfolio' table (with only apikey header)
+// - Normalizes category names so extra spaces/case/legacy values still match
+// - Clicking any photo opens the fullscreen modal carousel
 // ============================================================================
 
 (function () {
@@ -18,7 +17,7 @@
 
   if (!grid) return;
 
-  // Sample fallback data shown only until you insert rows into Supabase
+  // Placeholder photos shown only if Supabase returns no rows or fails
   const fallbackItems = [
     { id: 1, title: "Golden Hour Portrait", category: "Portrait", image_url: "https://picsum.photos/seed/amp1/800/1050", description: "Natural light portrait session." },
     { id: 2, title: "Mountain Mist", category: "Nature", image_url: "https://picsum.photos/seed/amp2/800/650", description: "Early morning fog over hills." },
@@ -33,32 +32,57 @@
   let currentCategory = 'All';
   let modalIndex = 0;
 
+  // Clean up category text: remove invisible characters, collapse spaces, lowercase
+  function normalizeCategory(value) {
+    return String(value || '')
+      .replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase()
+      .replace(/\s*\/\s*/g, '/');
+  }
+
+  // Turn a category cell into a list of matching keys.
+  // Handles legacy "Landscape/Nature" and multiple categories like "Portrait, Experimental"
+  function getCategoryKeys(raw) {
+    const cleaned = normalizeCategory(raw);
+    if (!cleaned) return [];
+    return cleaned
+      .split(/[,;|/]+/)
+      .map(part => part.trim())
+      .filter(Boolean)
+      .map(part => (part === 'landscape/nature' || part === 'landscape' ? 'nature' : part));
+  }
+
   // Fetch portfolio rows from Supabase
   async function loadPortfolio() {
     try {
       const url = `${cfg.supabaseUrl}/rest/v1/portfolio?select=*&order=sort_order.asc,created_at.desc`;
       const res = await fetch(url, {
         headers: {
-          apikey: cfg.supabaseKey,
-          
+          apikey: cfg.supabaseKey
         }
       });
-      if (!res.ok) throw new Error('Supabase fetch failed');
+      if (!res.ok) throw new Error('Supabase fetch failed: ' + res.status);
       const data = await res.json();
       allItems = data.length ? data : fallbackItems;
     } catch (err) {
+      console.error(err);
       allItems = fallbackItems;
     }
     buildCategories();
     applyFilter(currentCategory);
   }
 
-  // Build category filter buttons
+  // Build category buttons in the filter bar
   function buildCategories() {
     const cats = ['All', ...cfg.categories];
+    const activeKey = normalizeCategory(currentCategory);
+
     catBar.innerHTML = cats.map(c =>
-      `<button class="category-btn ${c === currentCategory ? 'active' : ''}" data-cat="${c}">${c}</button>`
+      `<button class="category-btn ${normalizeCategory(c) === activeKey ? 'active' : ''}" data-cat="${c}">${c}</button>`
     ).join('');
+
     catBar.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => {
         currentCategory = btn.dataset.cat;
@@ -68,9 +92,17 @@
     });
   }
 
-  // Filter visible photos by chosen category
+  // Filter items by selected category using normalized matching
   function applyFilter(cat) {
-    visibleItems = cat === 'All' ? [...allItems] : allItems.filter(i => i.category === cat);
+    if (cat === 'All') {
+      visibleItems = [...allItems];
+    } else {
+      const target = normalizeCategory(cat);
+      visibleItems = allItems.filter(item => {
+        const keys = getCategoryKeys(item.category);
+        return keys.includes(target);
+      });
+    }
     renderGrid();
   }
 
@@ -109,7 +141,7 @@
     document.body.classList.remove('modal-open'); // Brings floating badge back
   }
 
-  // Update modal photo, title, description, and counter
+  // Update modal image, caption, and counter
   function updateModal() {
     if (!visibleItems.length) return;
     if (modalIndex < 0) modalIndex = visibleItems.length - 1;
@@ -122,17 +154,15 @@
     modalCounter.textContent = `${modalIndex + 1} / ${visibleItems.length}`;
   }
 
-  // Modal navigation buttons
+  // Modal buttons & keyboard / touch navigation
   document.getElementById('modalPrev')?.addEventListener('click', (e) => { e.stopPropagation(); modalIndex--; updateModal(); });
   document.getElementById('modalNext')?.addEventListener('click', (e) => { e.stopPropagation(); modalIndex++; updateModal(); });
   document.getElementById('modalClose')?.addEventListener('click', closeModal);
 
-  // Clicking dark backdrop closes modal
   modal?.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
+    if (e.target === modal || e.target.classList.contains('modal-stage')) closeModal();
   });
 
-  // Keyboard support (Escape to close, left/right arrows to navigate)
   document.addEventListener('keydown', (e) => {
     if (!modal.classList.contains('open')) return;
     if (e.key === 'Escape') closeModal();
@@ -140,7 +170,6 @@
     if (e.key === 'ArrowRight') { modalIndex++; updateModal(); }
   });
 
-  // Touch swipe support on mobile
   let touchStartX = 0;
   modal?.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
   modal?.addEventListener('touchend', (e) => {
