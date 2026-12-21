@@ -213,7 +213,7 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
   letter-spacing: -0.02em;
 }
 
-.hero p {
+#heroSubtitle {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 500;
