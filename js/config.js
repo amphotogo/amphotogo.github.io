@@ -56,24 +56,30 @@ window.SITE_CONFIG = {
   },
 
     // --------------------------------------------------------------------------
-  // HERO TESTIMONIALS (horizontally scrollable strip under hero buttons)
-  // Edit these quotes anytime; the design updates automatically.
+  // HERO TESTIMONIALS
+  // Edit quotes, names, roles, or badges here — the card design updates automatically.
   // --------------------------------------------------------------------------
   testimonials: [
     {
-      quote: "Made me feel completely at ease and delivered headshots that actually look like me.",
-      author: "Ananya R.",
-      role: "Creator"
+      author: "P. Sushama Kumari",
+      initial: "P",
+      meta: "2 weeks ago",
+      badge: "New",
+      quote: "Made me feel completely at ease and delivered headshots that actually look like me. Highly recommend to any creator."
     },
     {
-      quote: "Captured the energy of our festival so naturally. Fast turnaround and zero fuss.",
-      author: "Karthik M.",
-      role: "Festival Organizer"
+      author: "Aswathi K P",
+      initial: "A",
+      meta: "Creator",
+      badge: "",
+      quote: "Excellent portraits and super smooth shoot experience. The photos elevated my entire profile."
     },
     {
-      quote: "Editorial portraits that elevated our entire brand launch.",
-      author: "Rohan S.",
-      role: "Product Brand"
+      author: "Cinthu Vignesh",
+      initial: "C",
+      meta: "Brand Shoot",
+      badge: "Verified",
+      quote: "Very sharp editorial shots and great communication throughout. Highly recommended for brands and personal projects."
     }
   ],
   
