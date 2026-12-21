@@ -216,6 +216,7 @@ html[data-theme="dark"] .logo-for-dark { display: block; }
 .hero p {
   margin: 0;
   font-size: 1.05rem;
+  font-weight: 500;
   color: var(--text-muted);
   max-width: 540px;
 }
@@ -392,10 +393,10 @@ html[data-theme="dark"] .hero-greeting {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
+  padding: 14px 28px;      /* was 12px 22px — slightly larger CTA */
   border-radius: 999px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1.02rem;      /* was 0.95rem */
   border: none;
   cursor: pointer;
   background: var(--orange);
@@ -841,7 +842,7 @@ body.modal-open .booking-blob {
   width: 100%;
   max-width: 100%;
   min-width: 0;          /* Prevents grid overflow on mobile */
-  margin-top: 14px;
+  margin-top: 30px;
   overflow: hidden;
 }
 
@@ -858,30 +859,38 @@ body.modal-open .booking-blob {
   z-index: 2;
 }
 
+/* Continuous horizontal marquee track */
 .testimonials-track {
+  display: flex;
+  width: max-content;
+  animation: testimonialMarquee 55s linear infinite; /* Very slow, continuous right-to-left loop */
+  will-change: transform;
+}
+
+/* Pause the loop while the visitor hovers or focuses to read */
+.testimonials-track:hover,
+.testimonials-track:focus-within {
+  animation-play-state: paused;
+}
+
+/* Each half of the track holds one full set of cards */
+.testimonials-group {
   display: flex;
   flex-wrap: nowrap;
   gap: 10px;
-  width: 100%;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 2px 22px 2px 0;
-  cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
+  padding-right: 10px; /* Matches the 10px gap so the loop is seamless */
 }
 
-.testimonials-track.is-dragging {
-  cursor: grabbing;
+@keyframes testimonialMarquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-.testimonials-track::-webkit-scrollbar {
-  display: none;
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .testimonials-track {
+    animation: none;
+  }
 }
 
 /* Flat, straight, compact card — no shadow, no rotation */
@@ -943,7 +952,7 @@ body.modal-open .booking-blob {
 }
 
 .testimonial-author {
-  font-size: 0.74rem;         /* was 0.78rem */
+  font-size: 0.70rem;      /* was 0.74rem */
   font-weight: 600;
   color: var(--text);
   line-height: 1.2;
@@ -962,20 +971,20 @@ body.modal-open .booking-blob {
 }
 
 .testimonial-stars {
-  font-size: 0.65rem;
+  font-size: 0.60rem;      /* was 0.65rem */
   letter-spacing: 0.04em;
   color: var(--yellow);
   line-height: 1;
 }
 
 .testimonial-meta {
-  font-size: 0.67rem;
+  font-size: 0.64rem;      /* was 0.67rem */
   color: var(--text-muted);
   white-space: nowrap;
 }
 
 .testimonial-badge {
-  font-size: 0.58rem;
+  font-size: 0.55rem;      /* was 0.58rem */
   font-weight: 600;
   padding: 1px 5px;
   border-radius: 4px;
@@ -998,10 +1007,9 @@ body.modal-open .booking-blob {
 
 .testimonial-quote {
   margin: 0;
-  font-size: 0.74rem;         /* was 0.78rem */
-  line-height: 1.32;
+  font-size: 0.70rem;      /* was 0.74rem */
+  line-height: 1.35;
   color: var(--text-muted);
-  /* Optional: keep every card the same compact height by limiting to 2 lines */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
