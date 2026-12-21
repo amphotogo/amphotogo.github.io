@@ -821,96 +821,188 @@ body.modal-open .booking-blob {
   padding-left: 16px;
   color: var(--text-muted);
 }
+
 /* ==========================================================================
-   HERO TESTIMONIALS (sleek horizontal scroll strip)
-   Sits under hero CTA buttons, replaces the old hero social icons.
+   HERO TESTIMONIALS — compact review cards, flat & shadowless, horizontal swipe
    ========================================================================== */
 .hero-testimonials {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;          /* Prevents grid overflow on mobile */
   margin-top: 14px;
-  max-width: 620px;
+  overflow: hidden;
 }
 
-/* Soft fade on the right edge hinting that more cards can be swiped */
+/* Soft right-edge fade hinting more cards exist */
 .hero-testimonials::after {
   content: "";
   position: absolute;
   top: 0;
   right: 0;
-  width: 36px;
+  width: 26px;
   height: 100%;
   pointer-events: none;
   background: linear-gradient(to right, transparent, var(--bg));
+  z-index: 2;
 }
 
 .testimonials-track {
   display: flex;
   flex-wrap: nowrap;
   gap: 10px;
+  width: 100%;
+  min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;       /* Hide scrollbar on Firefox */
-  -ms-overflow-style: none;    /* Hide scrollbar on older Edge */
-  padding: 2px 28px 4px 0;     /* Keeps last card clear of the right fade */
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px 22px 2px 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.testimonials-track.is-dragging {
+  cursor: grabbing;
 }
 
 .testimonials-track::-webkit-scrollbar {
-  display: none;               /* Hide scrollbar on Chrome/Safari/Android */
+  display: none;
 }
 
+/* Flat, straight, compact card — no shadow, no rotation */
 .testimonial-card {
   flex: 0 0 auto;
-  width: min(285px, 78vw);
-  scroll-snap-align: start;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: var(--surface-muted);
+  width: 268px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--green); /* Subtle brand green accent */
-  transition: border-color .2s ease;
+  box-shadow: none;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .18s ease;
 }
 
 .testimonial-card:hover {
   border-color: var(--green);
 }
 
-.testimonial-stars {
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  color: var(--orange);
-  margin-bottom: 4px;
+.testimonial-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Colored circle avatar with initial */
+.testimonial-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--green);
+}
+
+/* Alternate avatar accent softly using orange/yellow on second/third cards */
+.testimonial-card:nth-child(2) .testimonial-avatar {
+  background: var(--orange);
+}
+.testimonial-card:nth-child(3) .testimonial-avatar {
+  background: var(--yellow);
+  color: var(--brown);
+}
+
+.testimonial-head {
+  min-width: 0;
+  flex: 1;
+}
+
+.testimonial-author {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.testimonial-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
   line-height: 1;
+  flex-wrap: nowrap;
+}
+
+.testimonial-stars {
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  color: var(--yellow);
+  line-height: 1;
+}
+
+.testimonial-meta {
+  font-size: 0.67rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.testimonial-badge {
+  font-size: 0.58rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: var(--surface-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Subtle 3-dot icon on top-right */
+.testimonial-dots {
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--text-muted);
+  opacity: 0.55;
+  align-self: flex-start;
+  margin-left: auto;
 }
 
 .testimonial-quote {
   margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.45;
+  font-size: 0.78rem;
+  line-height: 1.42;
   color: var(--text-muted);
 }
 
-.testimonial-author {
-  margin-top: 6px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--text);
+/* Ensure grid child cannot push page wider */
+.hero-copy {
+  min-width: 0;
+  width: 100%;
 }
 
-.testimonial-role {
-  font-weight: 400;
-  color: var(--text-muted);
-}
-
-/* Mobile fine-tuning */
 @media (max-width: 768px) {
-  .hero-testimonials {
-    max-width: 100%;
+  .testimonial-card {
+    width: 236px;
   }
 
-  .testimonial-card {
-    width: min(270px, 82vw);
+  .testimonials-track {
+    padding-right: 16px;
+    cursor: default;
   }
 }
 /* --------------------------------------------------------------------------
