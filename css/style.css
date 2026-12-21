@@ -436,7 +436,18 @@ html[data-theme="dark"] .hero-greeting {
   box-shadow: none;         /* Removes the card shadow */
   background: transparent;  /* No rectangular background box behind it */
 }
+/* Swap hero photo automatically between Light and Dark mode */
+.hero-photo-dark {
+  display: none;
+}
 
+html[data-theme="dark"] .hero-photo-light {
+  display: none;
+}
+
+html[data-theme="dark"] .hero-photo-dark {
+  display: block;
+}
 /* --------------------------------------------------------------------------
    5. CATEGORY FILTER & MASONRY PORTFOLIO GRID
    -------------------------------------------------------------------------- */
@@ -874,10 +885,11 @@ body.modal-open .booking-blob {
 }
 
 /* Flat, straight, compact card — no shadow, no rotation */
+/* Compact testimonial card — lower height, uniform across all cards */
 .testimonial-card {
   flex: 0 0 auto;
   width: 268px;
-  padding: 11px 13px;
+  padding: 8px 11px;          /* was 11px 13px — tighter vertical padding */
   border-radius: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -885,8 +897,10 @@ body.modal-open .booking-blob {
   transform: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;                   /* was 8px — brings quote closer to header */
   transition: border-color .18s ease;
+  height: 92px;               /* adjust to taste */
+  overflow: hidden;
 }
 
 .testimonial-card:hover {
@@ -896,19 +910,19 @@ body.modal-open .booking-blob {
 .testimonial-top {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;                   /* slightly tighter */
 }
 
 /* Colored circle avatar with initial */
 .testimonial-avatar {
-  width: 28px;
-  height: 28px;
+  width: 24px;                /* was 28px */
+  height: 24px;
   border-radius: 50%;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: #ffffff;
   background: var(--green);
@@ -929,10 +943,10 @@ body.modal-open .booking-blob {
 }
 
 .testimonial-author {
-  font-size: 0.78rem;
+  font-size: 0.74rem;         /* was 0.78rem */
   font-weight: 600;
   color: var(--text);
-  line-height: 1.25;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -984,9 +998,14 @@ body.modal-open .booking-blob {
 
 .testimonial-quote {
   margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.42;
+  font-size: 0.74rem;         /* was 0.78rem */
+  line-height: 1.32;
   color: var(--text-muted);
+  /* Optional: keep every card the same compact height by limiting to 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Ensure grid child cannot push page wider */
