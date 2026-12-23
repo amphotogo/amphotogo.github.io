@@ -54,7 +54,6 @@
             <div class="testimonial-head">
               <div class="testimonial-author">${item.author}</div>
               <div class="testimonial-sub">
-                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
                 ${socialHtml}
               </div>
             </div>
