@@ -33,11 +33,12 @@
       <!-- Logo mounts here via js/contact.js -->
       <a class="brand logo-mount" href="index.html"></a>
 
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="blog.html">Blog</a>
-        <a href="legal.html">Legal</a>
+       <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="#featured">Featured</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="blog.html">Blog</a>
+          <a href="legal.html">Legal</a>
         <button class="theme-toggle" data-theme-toggle type="button">🌙 Dark</button>
       </nav>
     </div>
@@ -60,7 +61,7 @@
           <p id="heroSubtitle">I shoot editorial portraits, modern headshots, experimental concepts, and fun short-form videos. Reach out if you’re a creator building a page, a brand launching a product, or just someone who wants great photos.</p>
 
           <div class="hero-actions">
-            <a class="btn" href="#portfolio" id="heroCta">View Portfolio</a>
+            <a class="btn" href="#featured" id="heroCta">View Portfolio</a>
             <a class="btn btn-green" href="#contact">Book Your Slot</a>
           </div>
 
@@ -87,10 +88,16 @@
     </section>
 
     <!-- PORTFOLIO GRID + CATEGORIES -->
-    <section id="portfolio" class="page-section">
+      <section id="featured" class="page-section">
       <div class="container">
+        <h2 class="section-heading">Featured Work</h2>
         <div class="category-bar" id="categoryBar"></div>
         <div class="masonry" id="portfolioGrid"></div>
+
+        <!-- Button to full portfolio page -->
+        <div class="portfolio-cta">
+          <a class="btn btn-green" href="portfolio.html">View Full Portfolio →</a>
+        </div>
       </div>
     </section>
 
