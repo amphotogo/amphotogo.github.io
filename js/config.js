@@ -61,25 +61,25 @@ window.SITE_CONFIG = {
   // --------------------------------------------------------------------------
   testimonials: [
     {
-      author: "P. Sushama Kumari",
-      initial: "P",
-      meta: "2 weeks ago",
-      badge: "New",
-      quote: "Made me feel completely at ease and delivered headshots that actually look like me. Highly recommend to any creator."
-    },
-    {
-      author: "Aswathi K P",
+      author: "Arijit",
       initial: "A",
       meta: "Creator",
-      badge: "",
+      badge: "New",
+      quote: "Thank you soo muchh. Each and every pic looks wonderful blessed by ur skills damn 🙏🤌"
+    },
+    {
+      author: "Subho",
+      initial: "S",
+      meta: "Creator",
+      badge: "New",
       quote: "Excellent portraits and super smooth shoot experience. The photos elevated my entire profile."
     },
     {
-      author: "Cinthu Vignesh",
-      initial: "C",
-      meta: "Brand Shoot",
+      author: "Rupam C",
+      initial: "R",
+      meta: "Creator",
       badge: "Verified",
-      quote: "Very sharp editorial shots and great communication throughout. Highly recommended for brands and personal projects."
+      quote: "Bhai, incredible photos bhai. I am very happy with the results."
     }
   ],
   
