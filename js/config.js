@@ -65,7 +65,7 @@ window.SITE_CONFIG = {
       initial: "A",
       meta: "Creator",
       badge: "New",
-      quote: "Thank you soo muchh. Each and every pic looks wonderful blessed by ur skills damn 🙏🤌"
+      quote: "Each and every pic looks wonderful blessed by ur skills damn 🙏🤌"
     },
     {
       author: "Subho",
