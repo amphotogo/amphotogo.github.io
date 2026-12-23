@@ -977,32 +977,34 @@ body.modal-open .booking-blob {
   line-height: 1;
 }
 
-.testimonial-meta {
-  font-size: 0.64rem;      /* was 0.67rem */
+/* Social profile link inside each testimonial card */
+.testimonial-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.testimonial-badge {
-  font-size: 0.55rem;      /* was 0.58rem */
-  font-weight: 600;
-  padding: 1px 5px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  background: var(--surface-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-/* Subtle 3-dot icon on top-right */
-.testimonial-dots {
-  font-size: 1rem;
+  font-size: 0.64rem;
+  font-weight: 500;
+  text-decoration: none;
   line-height: 1;
-  color: var(--text-muted);
-  opacity: 0.55;
-  align-self: flex-start;
-  margin-left: auto;
+  transition: color .18s ease;
+}
+
+.testimonial-social:hover {
+  color: var(--green);
+}
+
+.testimonial-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.testimonial-social-handle {
+  white-space: nowrap;
 }
 
 .testimonial-quote {
