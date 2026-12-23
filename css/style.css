@@ -970,13 +970,6 @@ body.modal-open .booking-blob {
   flex-wrap: nowrap;
 }
 
-.testimonial-stars {
-  font-size: 0.60rem;      /* was 0.65rem */
-  letter-spacing: 0.04em;
-  color: var(--yellow);
-  line-height: 1;
-}
-
 /* Social profile link inside each testimonial card */
 .testimonial-social {
   display: inline-flex;
