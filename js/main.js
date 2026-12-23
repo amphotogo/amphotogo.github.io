@@ -54,17 +54,26 @@
       .map(part => (part === 'landscape/nature' || part === 'landscape' ? 'nature' : part));
   }
 
-  // Fetch portfolio rows from Supabase
+   // Fetch ONLY featured photos for the homepage.
+  // If none are marked featured yet, fall back to the latest 16 so the page isn't empty.
   async function loadPortfolio() {
     try {
-      const url = `${cfg.supabaseUrl}/rest/v1/portfolio?select=*&order=sort_order.asc,created_at.desc`;
-      const res = await fetch(url, {
-        headers: {
-          apikey: cfg.supabaseKey
-        }
+      const featuredUrl = `${cfg.supabaseUrl}/rest/v1/portfolio?select=*&featured=eq.true&order=sort_order.asc,created_at.desc`;
+      const res = await fetch(featuredUrl, {
+        headers: { apikey: cfg.supabaseKey }
       });
       if (!res.ok) throw new Error('Supabase fetch failed: ' + res.status);
-      const data = await res.json();
+      let data = await res.json();
+
+      // Safe fallback while you haven't marked any featured rows yet
+      if (!data.length) {
+        const fallbackUrl = `${cfg.supabaseUrl}/rest/v1/portfolio?select=*&order=sort_order.asc,created_at.desc&limit=16`;
+        const fallbackRes = await fetch(fallbackUrl, {
+          headers: { apikey: cfg.supabaseKey }
+        });
+        if (fallbackRes.ok) data = await fallbackRes.json();
+      }
+
       allItems = data.length ? data : fallbackItems;
     } catch (err) {
       console.error(err);
