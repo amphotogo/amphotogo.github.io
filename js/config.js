@@ -63,22 +63,25 @@ window.SITE_CONFIG = {
     {
       author: "Arijit",
       initial: "A",
-      meta: "Creator",
-      badge: "New",
+      socialPlatform: "instagram",
+      socialHandle: "@doracaxe.xc_",
+      socialUrl: "https://instagram.com/doracaxe.xc_",
       quote: "Each and every pic looks wonderful blessed by ur skills damn 🙏🤌"
     },
     {
       author: "Subho",
       initial: "S",
-      meta: "Creator",
-      badge: "New",
+      socialPlatform: "instagram",
+      socialHandle: "@clickedbysubhooo_",
+      socialUrl: "https://instagram.com/clickedbysubhooo_",
       quote: "Excellent portraits and super smooth shoot experience. The photos elevated my entire profile."
     },
     {
       author: "Rupam C",
       initial: "R",
-      meta: "Creator",
-      badge: "Verified",
+      socialPlatform: "instagram",
+      socialHandle: "@rupam_university",
+      socialUrl: "https://instagram.com/rupam_university",
       quote: "Bhai, incredible photos bhai. I am very happy with the results."
     }
   ],
