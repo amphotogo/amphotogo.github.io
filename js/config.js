@@ -93,45 +93,4 @@ window.SITE_CONFIG = {
     email: "amphotogo1@gmail.com",
     location: "Hooghly, West Bengal, India"
   }
-    // --------------------------------------------------------------------------
-  // PHOTOGRAPHY PACKS ("Pick your pack" section on the homepage)
-  // Edit names, prices, features, or move the "Most Popular" badge here.
-  // --------------------------------------------------------------------------
-  packs: [
-    {
-      name: "The Studio Snap",
-      price: "₹999",
-      meta: "Photos only · 1 hr session",
-      badge: "",
-      features: [
-        "2 Outfits",
-        "10–15 photos for IG and DPs",
-        "Ready in 48 hrs"
-      ]
-    },
-    {
-      name: "The Studio Clip",
-      price: "₹1499",
-      meta: "Reel only · 1–2 hrs session",
-      badge: "Most Popular",
-      features: [
-        "1 to 2 outfits",
-        "1 edited reel (10–30s)",
-        "3 to 5 B-roll clips",
-        "Ready in 48 hrs"
-      ]
-    },
-    {
-      name: "The Studio Creator",
-      price: "₹1999",
-      meta: "Photos + Reel · 1–3 hrs session",
-      badge: "",
-      features: [
-        "2 to 3 lighting looks",
-        "10–15 photos",
-        "1 edited Reel",
-        "Ready in 3 days"
-      ]
-    }
-  ],
 };
