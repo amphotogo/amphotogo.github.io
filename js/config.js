@@ -105,7 +105,7 @@ window.SITE_CONFIG = {
       name: "The Studio Clip",
       price: "₹1499",
       meta: "Reel only · 1–2 hrs session",
-      badge: "Most Popular",
+      badge: "",
       features: [
         "1 to 2 outfits",
         "1 edited reel (10–30s)",
@@ -117,7 +117,7 @@ window.SITE_CONFIG = {
       name: "The Studio Creator",
       price: "₹1999",
       meta: "Photos + Reel · 1–3 hrs session",
-      badge: "",
+      badge: "Most Popular",
       features: [
         "2 to 3 lighting looks",
         "10–15 photos",
