@@ -15,8 +15,8 @@
   const badge = document.createElement('div');
   badge.className = 'booking-blob';
   badge.setAttribute('role', 'button');
-  badge.setAttribute('aria-label', 'Book your slot now');
-  badge.title = 'Drag me anywhere — tap to book a slot';
+  badge.setAttribute('aria-label', 'Farm your aura now');
+  badge.title = 'Drag me anywhere — tap to get in touch';
 
   // Put each word on its own line inside the irregular green shape
   badge.innerHTML = cfg.bookingBadge.lines
