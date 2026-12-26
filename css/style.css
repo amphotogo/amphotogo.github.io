@@ -87,6 +87,10 @@ img { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  margin-right: auto;      /* Always pushes nav links to the right */
+  min-width: 130px;        /* Reserves space while logo loads */
+  min-height: 42px;
+  flex-shrink: 0;
 }
 
 /* Logo image sizing */
@@ -862,7 +866,63 @@ body.modal-open .booking-blob {
   padding-left: 16px;
   color: var(--text-muted);
 }
+/* Status line under the "Interested" button */
+.blog-interest-status {
+  margin: 12px 0 0;
+  min-height: 1.2em;
+  font-size: 0.86rem;
+  color: var(--green);
+  font-weight: 500;
+}
 
+/* Disabled state for the Interested button after clicking */
+.blog-coming-soon .btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+  transform: none;
+}
+/* ==========================================================================
+   BLOG COMING SOON (empty state)
+   Shown automatically when there are no published blog posts yet.
+   ========================================================================== */
+.blog-coming-soon {
+  grid-column: 1 / -1;       /* Spans full width even inside .blog-list grid */
+  max-width: 640px;
+  margin: 12px auto 0;
+  padding: 28px 24px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.blog-coming-soon h2 {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.blog-saying {
+  margin: 0 auto 18px;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  line-height: 1.55;
+}
+
+.blog-interest-line {
+  margin: 0 auto 20px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  line-height: 1.5;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.blog-coming-soon .btn {
+  min-width: 150px;
+}
 /* ==========================================================================
    HERO TESTIMONIALS — compact review cards, flat & shadowless, horizontal swipe
    ========================================================================== */
