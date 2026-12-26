@@ -669,10 +669,10 @@ html[data-theme="dark"] .hero-photo-dark {
   height: 124px;
   z-index: 90;
   background: var(--green);
+  color: #ffffff; /* Starts light/white on green; animated in keyframes below */
   border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%;
-  border: 2px solid rgba(255, 255, 255, 0.48);
-  box-shadow: 0 12px 28px rgba(52, 179, 105, 0.45);
-  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 28px rgba(99, 39, 19, 0.28);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -684,7 +684,8 @@ html[data-theme="dark"] .hero-photo-dark {
   transition: opacity .25s ease, transform .25s ease, box-shadow .25s ease;
   animation:
     blobShape 8s ease-in-out infinite,
-    blobFloatBreath 3.8s ease-in-out infinite;
+    blobFloatBreath 3.8s ease-in-out infinite,
+    blobColorCycle 40s ease-in-out infinite;
 }
 
 .booking-blob:active { cursor: grabbing; }
@@ -697,12 +698,12 @@ html[data-theme="dark"] .hero-photo-dark {
 
 .booking-blob span {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   line-height: 1.16;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: inherit; /* Automatically follows dark/light contrast set on parent */
   pointer-events: none;
 }
 
@@ -724,7 +725,35 @@ body.modal-open .booking-blob {
   0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
   50%      { transform: translateY(-10px) rotate(3deg) scale(1.05); }
 }
-
+/* Slow continuous brand-colour cycle with automatic text contrast.
+   - Green, Orange, Brown use white/cream text
+   - Yellow and Cream switch automatically to dark Brown text */
+@keyframes blobColorCycle {
+  0%, 14% {
+    background-color: #34b369;
+    color: #ffffff;
+  }
+  20%, 34% {
+    background-color: #EC6426;
+    color: #ffffff;
+  }
+  40%, 54% {
+    background-color: #F8A91F;
+    color: #632713;
+  }
+  60%, 74% {
+    background-color: #FDE3CF;
+    color: #632713;
+  }
+  80%, 94% {
+    background-color: #632713;
+    color: #FDE3CF;
+  }
+  100% {
+    background-color: #34b369;
+    color: #ffffff;
+  }
+}
 /* --------------------------------------------------------------------------
    8. CONTACT SECTION & FORM
    -------------------------------------------------------------------------- */
@@ -1117,7 +1146,7 @@ html[data-theme="dark"] .pack-price {
 
 .pack-features {
   list-style: none;
-  margin: 0 0 18px;
+  margin: 0;
   padding: 0;
   display: grid;
   gap: 8px;
