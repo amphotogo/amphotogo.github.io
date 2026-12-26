@@ -1,8 +1,7 @@
 // ============================================================================
-// PACKS SECTION RENDERER + "BOOK THIS PACK" ACTION
-// - Reads window.SITE_CONFIG.packs and renders flat pack cards
-// - Clicking "Book this Pack" scrolls to the contact form and pre-fills
-//   the message with the selected pack name
+// PACKS SECTION RENDERER (INFORMATIONAL ONLY)
+// - Reads window.SITE_CONFIG.packs and displays flat pack cards
+// - No buttons or booking logic — purely showcases what each pack includes
 // ============================================================================
 
 (function () {
@@ -34,35 +33,7 @@
         <ul class="pack-features">
           ${featuresHtml}
         </ul>
-
-        <button class="btn btn-green pack-cta" type="button" data-pack="${pack.name}">
-          Book this Pack
-        </button>
       </article>
     `;
   }).join('');
-
-  // Wire up "Book this Pack" buttons
-  grid.querySelectorAll('.pack-cta').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const packName = btn.dataset.pack;
-      const messageBox = document.getElementById('message') ||
-        document.querySelector('#contactForm textarea[name="message"]');
-      const nameInput = document.querySelector('#contactForm input[name="name"]');
-
-      if (messageBox) {
-        messageBox.value = `Hi Amrit, I'd like to book "${packName}". Here are my preferred dates and details: `;
-      }
-
-      const contact = document.getElementById('contact');
-      if (contact) {
-        contact.scrollIntoView({ behavior: 'smooth' });
-      }
-
-      // Focus the name field shortly after scroll starts so it feels natural
-      if (nameInput) {
-        setTimeout(() => nameInput.focus(), 500);
-      }
-    });
-  });
 })();
