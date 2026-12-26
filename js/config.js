@@ -29,7 +29,7 @@ window.SITE_CONFIG = {
 
   // Floating green badge
   bookingBadge: {
-    lines: ["BOOK", "YOUR", "SLOT", "NOW"],
+    lines: ["FARM", "YOUR", "AURA", "NOW"],
     targetSelector: "#contact"
   },
 
