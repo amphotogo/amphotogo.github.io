@@ -136,7 +136,7 @@ window.SITE_CONFIG = {
   // Contact section details
   contact: {
     heading: "Let's work together",
-    text: "Have a shoot, collaboration, or question? Send a message below.",
+    text: "Have a shoot, collaboration, or question? Send a message.",
     email: "amphotogo1@gmail.com",
     location: "Hooghly, West Bengal, India"
   }
