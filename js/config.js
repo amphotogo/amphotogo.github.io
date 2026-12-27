@@ -87,42 +87,49 @@ window.SITE_CONFIG = {
   ],
     // --------------------------------------------------------------------------
   // PHOTOGRAPHY PACKS ("Pick your pack" section on the homepage)
-  // Edit names, prices, features, or move the "Most Popular" badge here.
+  // Informational cards only. Edit names, prices, descriptions, or specs here.
   // --------------------------------------------------------------------------
   packs: [
     {
-      name: "The Studio Snap",
+      name: "Studio Snap",
+      descLead: "Just photos.",
+      descText: "Fresh pictures for your profile and Instagram.",
       price: "₹999",
-      meta: "Photos only · 1 hr session",
       badge: "",
-      features: [
-        "2 Outfits",
-        "10–15 photos for IG and DPs",
-        "Ready in 48 hrs"
+      featured: false,
+      specs: [
+        { label: "You get", value: "10–15 photos" },
+        { label: "You can bring", value: "2 outfits" },
+        { label: "Shoot time", value: "1 hour" },
+        { label: "Ready in", value: "2 days" }
       ]
     },
     {
-      name: "The Studio Clip",
-      price: "₹1499",
-      meta: "Reel only · 1–2 hrs session",
+      name: "Studio Clip",
+      descLead: "Just video.",
+      descText: "A short Reel ready to post.",
+      price: "₹1,499",
       badge: "",
-      features: [
-        "1 to 2 outfits",
-        "1 edited reel (10–30s)",
-        "3 to 5 B-roll clips",
-        "Ready in 48 hrs"
+      featured: false,
+      specs: [
+        { label: "You get", value: "1 edited Reel (10–30 sec) + 3–5 extra short clips (B-roll)" },
+        { label: "You can bring", value: "1–2 outfits" },
+        { label: "Shoot time", value: "1–2 hours" },
+        { label: "Ready in", value: "2 days" }
       ]
     },
     {
-      name: "The Studio Creator",
-      price: "₹1999",
-      meta: "Photos + Reel · 1–3 hrs session",
-      badge: "Most Popular",
-      features: [
-        "2 to 3 lighting looks",
-        "10–15 photos",
-        "1 edited Reel",
-        "Ready in 3 days"
+      name: "Studio Creator",
+      descLead: "Photos and video.",
+      descText: "Both from one visit.",
+      price: "₹1,999",
+      badge: "MOST POPULAR",
+      featured: true,
+      specs: [
+        { label: "You get", value: "10–15 photos + 1 edited Reel + 5–7 extra short clips (B-roll)" },
+        { label: "Variety", value: "2–3 lighting styles" },
+        { label: "Shoot time", value: "1–3 hours" },
+        { label: "Ready in", value: "3 days" }
       ]
     }
   ],
