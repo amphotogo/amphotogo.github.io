@@ -112,7 +112,7 @@ window.SITE_CONFIG = {
       badge: "",
       featured: false,
       specs: [
-        { label: "You get", value: "1 edited Reel (10–30 sec) + 3–5 extra short clips (B-roll)" },
+        { label: "You get", value: "1 edited Reel (10–30 sec) with dynamic multi-angle video, including cutaway shots, captions & music sync" },
         { label: "You can bring", value: "1–2 outfits" },
         { label: "Shoot time", value: "1–2 hours" },
         { label: "Ready in", value: "2 days" }
@@ -126,7 +126,7 @@ window.SITE_CONFIG = {
       badge: "MOST POPULAR",
       featured: true,
       specs: [
-        { label: "You get", value: "10–15 photos + 1 edited Reel + 5–7 extra short clips (B-roll)" },
+        { label: "You get", value: "10–15 photos + 1 edited Reel with dynamic multi-angle video, including cutaway shots, captions & music sync" },
         { label: "Variety", value: "2–3 lighting styles" },
         { label: "Shoot time", value: "1–3 hours" },
         { label: "Ready in", value: "3 days" }
