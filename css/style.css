@@ -1315,7 +1315,7 @@ html[data-theme="dark"] .pack-price {
 
 .shoot-cover-wrap {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 3;      /* Change to 1 / 1 for square cards or 3 / 4 for portrait cards */
   overflow: hidden;
   background: var(--surface-muted);
 }
@@ -1323,7 +1323,8 @@ html[data-theme="dark"] .pack-price {
 .shoot-cover-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover;        /* Overridden inline per row via thumb_fit if set to contain */
+  object-position: 50% 25%; /* Overridden inline per row via cover_position */
   display: block;
 }
 
