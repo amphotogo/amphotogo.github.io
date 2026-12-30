@@ -1,6 +1,9 @@
 // ============================================================================
 // PORTFOLIO PAGE: SHOOT GROUPING, CATEGORY FILTER, PAGINATION,
-// AND SINGLE-STEP FULLSCREEN GALLERY WITH FILMSTRIP
+// SINGLE-STEP FULLSCREEN GALLERY WITH FILMSTRIP
+// - No reveal.js delay: cards render immediately
+// - Supports per-photo cover selection (is_cover), crop focal point (cover_position),
+//   and fit mode (thumb_fit: 'cover' or 'contain') from Supabase
 // ============================================================================
 
 (function () {
@@ -9,7 +12,6 @@
   const shootsGrid = document.getElementById('shootsGrid');
   const paginationEl = document.getElementById('portfolioPagination');
 
-  // Fullscreen gallery elements
   const lightbox = document.getElementById('galleryLightbox');
   const counterEl = document.getElementById('galleryCounter');
   const closeBtn = document.getElementById('galleryClose');
@@ -30,13 +32,10 @@
   let currentCategory = 'All';
   let currentPage = 1;
 
-  // Active gallery state
   let galleryPhotos = [];
   let galleryIndex = 0;
   let galleryShootTitle = '';
-  let activeShoot = null;
 
-  // Category helpers
   function normalizeCategory(value) {
     return String(value || '')
       .replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ')
@@ -56,7 +55,14 @@
       .map(part => (part === 'landscape/nature' || part === 'landscape' ? 'nature' : part));
   }
 
-  // Fetch rows from Supabase and group into shoots
+  // Pick the thumbnail photo for a shoot:
+  // 1) row with is_cover = true, else 2) first photo in sort order
+  function pickCoverPhoto(photos) {
+    if (!photos || !photos.length) return null;
+    const flagged = photos.find(p => p.is_cover === true);
+    return flagged || photos[0];
+  }
+
   async function loadShoots() {
     try {
       const url = `${cfg.supabaseUrl}/rest/v1/portfolio?select=*&order=sort_order.asc,created_at.desc`;
@@ -83,11 +89,17 @@
         map.get(key).photos.push(row);
       });
 
-      allShoots = Array.from(map.values()).map(shoot => ({
-        ...shoot,
-        count: shoot.photos.length,
-        coverImage: shoot.photos[0]?.image_url || ''
-      }));
+      allShoots = Array.from(map.values()).map(shoot => {
+        const cover = pickCoverPhoto(shoot.photos);
+        return {
+          ...shoot,
+          count: shoot.photos.length,
+          coverPhoto: cover,
+          coverImage: cover?.image_url || '',
+          coverPosition: cover?.cover_position || '50% 25%',
+          thumbFit: (cover?.thumb_fit || 'cover').toLowerCase() === 'contain' ? 'contain' : 'cover'
+        };
+      });
     } catch (err) {
       console.error(err);
       allShoots = [];
@@ -165,24 +177,35 @@
       return;
     }
 
-    shootsGrid.innerHTML = pageShoots.map((shoot, idx) => `
-      <article class="shoot-card" data-index="${idx}">
-        <div class="shoot-cover-wrap">
-          <img src="${shoot.coverImage}" alt="${shoot.title}" loading="lazy">
-          ${shoot.count > 1 ? `<span class="shoot-count-badge">${shoot.count} photos</span>` : ''}
-        </div>
-        <div class="shoot-card-body">
-          <div class="shoot-card-title">${shoot.title}</div>
-          <div class="shoot-card-meta">${shoot.category}</div>
-        </div>
-      </article>
-    `).join('');
+    shootsGrid.innerHTML = pageShoots.map((shoot, idx) => {
+      const fitStyle = shoot.thumbFit === 'contain' ? 'contain' : 'cover';
+      const posStyle = shoot.coverPosition || '50% 25%';
+      const imgClass = shoot.thumbFit === 'contain' ? 'shoot-cover-contain' : '';
+
+      return `
+        <article class="shoot-card" data-index="${idx}">
+          <div class="shoot-cover-wrap">
+            <img
+              class="${imgClass}"
+              src="${shoot.coverImage}"
+              alt="${shoot.title}"
+              loading="eager"
+              style="object-fit:${fitStyle}; object-position:${posStyle};"
+            >
+            ${shoot.count > 1 ? `<span class="shoot-count-badge">${shoot.count} photos</span>` : ''}
+          </div>
+          <div class="shoot-card-body">
+            <div class="shoot-card-title">${shoot.title}</div>
+            <div class="shoot-card-meta">${shoot.category}</div>
+          </div>
+        </article>
+      `;
+    }).join('');
 
     shootsGrid.querySelectorAll('.shoot-card').forEach(card => {
       card.addEventListener('click', () => {
         const pageIdx = Number(card.dataset.index);
         const shoot = pageShoots[pageIdx];
-        // Open fullscreen gallery immediately at photo 0
         openGallery(shoot);
       });
     });
@@ -226,21 +249,21 @@
   // ==========================================================================
 
   function openGallery(shoot) {
-    activeShoot = shoot;
     galleryPhotos = shoot.photos || [];
     galleryShootTitle = shoot.title || '';
     galleryIndex = 0;
 
     if (!galleryPhotos.length) return;
 
-    // Build filmstrip once for this shoot
-    filmstripEl.innerHTML = galleryPhotos.map((photo, idx) => `
-      <button class="gallery-thumb" type="button" data-index="${idx}" aria-label="View photo ${idx + 1}">
-        <img src="${photo.image_url}" alt="${photo.title || ''}" loading="lazy">
-      </button>
-    `).join('');
+    filmstripEl.innerHTML = galleryPhotos.map((photo, idx) => {
+      const pos = photo.cover_position || '50% 25%';
+      return `
+        <button class="gallery-thumb" type="button" data-index="${idx}" aria-label="View photo ${idx + 1}">
+          <img src="${photo.image_url}" alt="${photo.title || ''}" loading="eager" style="object-position:${pos};">
+        </button>
+      `;
+    }).join('');
 
-    // Show/hide nav arrows if single photo
     const single = galleryPhotos.length <= 1;
     prevBtn.style.display = single ? 'none' : '';
     nextBtn.style.display = single ? 'none' : '';
@@ -248,7 +271,7 @@
     updateGalleryView(true);
 
     lightbox.classList.add('open');
-    document.body.classList.add('modal-open'); // Locks scroll & hides floating badge
+    document.body.classList.add('modal-open');
   }
 
   function closeGallery() {
@@ -259,20 +282,16 @@
   function updateGalleryView(initial) {
     if (!galleryPhotos.length) return;
 
-    // Wrap around index
     if (galleryIndex < 0) galleryIndex = galleryPhotos.length - 1;
     if (galleryIndex >= galleryPhotos.length) galleryIndex = 0;
 
     const item = galleryPhotos[galleryIndex];
 
-    // Main image
     imageEl.src = item.image_url;
     imageEl.alt = item.title || '';
 
-    // Counter top-left
     counterEl.textContent = `${galleryIndex + 1} / ${galleryPhotos.length}`;
 
-    // Caption below image
     titleEl.textContent = item.title || galleryShootTitle || '';
     const subParts = [];
     if (item.category) subParts.push(item.category);
@@ -280,13 +299,11 @@
     if (!subParts.length && galleryShootTitle) subParts.push(galleryShootTitle);
     subtitleEl.textContent = subParts.join(' · ');
 
-    // Highlight active filmstrip thumb
     const thumbs = filmstripEl.querySelectorAll('.gallery-thumb');
     thumbs.forEach((t, idx) => {
       t.classList.toggle('is-active', idx === galleryIndex);
     });
 
-    // Center active thumbnail in the filmstrip horizontally
     const activeThumb = thumbs[galleryIndex];
     if (activeThumb) {
       const targetLeft = activeThumb.offsetLeft - (filmstripEl.clientWidth / 2) + (activeThumb.clientWidth / 2);
@@ -296,7 +313,6 @@
       });
     }
 
-    // Preload immediate neighbors so next/prev feels instant
     const preloadNext = galleryPhotos[galleryIndex + 1] || galleryPhotos[0];
     const preloadPrev = galleryPhotos[galleryIndex - 1] || galleryPhotos[galleryPhotos.length - 1];
     [preloadNext, preloadPrev].forEach(p => {
@@ -307,7 +323,6 @@
     });
   }
 
-  // Navigation controls
   prevBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     galleryIndex--;
@@ -322,7 +337,6 @@
 
   closeBtn?.addEventListener('click', closeGallery);
 
-  // Clicking filmstrip thumbnail jumps to that photo
   filmstripEl?.addEventListener('click', (e) => {
     const btn = e.target.closest('.gallery-thumb');
     if (!btn) return;
@@ -330,7 +344,6 @@
     updateGalleryView(false);
   });
 
-  // Keyboard navigation
   document.addEventListener('keydown', (e) => {
     if (!lightbox.classList.contains('open')) return;
     if (e.key === 'Escape') closeGallery();
@@ -338,7 +351,6 @@
     if (e.key === 'ArrowRight') { galleryIndex++; updateGalleryView(false); }
   });
 
-  // Touch swipe on main stage
   let touchStartX = 0;
   stageEl?.addEventListener('touchstart', (e) => {
     touchStartX = e.touches[0].clientX;
