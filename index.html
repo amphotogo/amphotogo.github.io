@@ -133,28 +133,27 @@
     </div>
   </footer>
 
-   <!-- ================================================================
-       FULLSCREEN PORTFOLIO GALLERY VIEWER (single-step, Unsplash-style)
-       Opens directly from a shoot card; includes counter, caption & filmstrip.
+  <!-- ================================================================
+       FULLSCREEN PHOTO MODAL (homepage lightbox carousel)
        ================================================================ -->
-  <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Shoot photo gallery">
-    <div class="gallery-topbar">
-      <div class="gallery-counter" id="galleryCounter">1 / 1</div>
-      <button class="gallery-close" id="galleryClose" type="button" aria-label="Close gallery">✕</button>
+  <div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="modal-topbar">
+      <div class="modal-counter" id="modalCounter"></div>
+      <button class="modal-close" id="modalClose" type="button">✕ Close</button>
     </div>
 
-    <div class="gallery-stage" id="galleryStage">
-      <button class="gallery-nav gallery-nav--prev" id="galleryPrev" type="button" aria-label="Previous photo">←</button>
-      <img id="galleryImage" src="" alt="">
-      <button class="gallery-nav gallery-nav--next" id="galleryNext" type="button" aria-label="Next photo">→</button>
+    <div class="modal-stage">
+      <button class="modal-nav prev" id="modalPrev" type="button" aria-label="Previous photo">‹</button>
+      <img id="modalImage" src="" alt="">
+      <button class="modal-nav next" id="modalNext" type="button" aria-label="Next photo">›</button>
     </div>
 
-    <div class="gallery-caption" id="galleryCaption">
-      <div class="gallery-title" id="galleryTitle"></div>
-      <div class="gallery-subtitle" id="gallerySubtitle"></div>
+    <div class="modal-caption">
+      <div>
+        <div class="modal-caption-title" id="modalTitle"></div>
+        <div class="modal-caption-desc" id="modalDesc"></div>
+      </div>
     </div>
-
-    <div class="gallery-filmstrip" id="galleryFilmstrip" aria-label="Shoot thumbnails"></div>
   </div>
 
   <!-- SCRIPTS -->
