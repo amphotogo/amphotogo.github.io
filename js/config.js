@@ -85,54 +85,77 @@ window.SITE_CONFIG = {
       quote: "Bhai, incredible photos bhai. I am very happy with the results."
     }
   ],
-    // --------------------------------------------------------------------------
+  // --------------------------------------------------------------------------
   // PHOTOGRAPHY PACKS ("Pick your pack" section on the homepage)
   // Informational cards only. Edit names, prices, descriptions, or specs here.
   // --------------------------------------------------------------------------
   packs: [
     {
-      name: "Studio Snap",
-      descLead: "Just photos.",
-      descText: "Fresh pictures for your profile and Instagram.",
+      name: "The Studio Snap",
+      meta: "Photos Only · 45 Mins",
+      oldPrice: "₹1,299",
       price: "₹999",
       badge: "",
       featured: false,
       specs: [
-        { label: "You get", value: "10–15 photos" },
-        { label: "You can bring", value: "2 outfits" },
-        { label: "Shoot time", value: "1 hour" },
+        { label: "You get", value: "8 edited photos (IG & DP ready)" },
+        { label: "You can bring", value: "1 outfit · 1 lighting setup" },
+        { label: "Shoot time", value: "45 mins" },
         { label: "Ready in", value: "2 days" }
       ]
     },
     {
-      name: "Studio Clip",
-      descLead: "Just video.",
-      descText: "A short Reel ready to post.",
+      name: "The Studio Clip",
+      meta: "Reel Only · 60 Mins",
+      oldPrice: "₹1,999",
       price: "₹1,499",
       badge: "",
       featured: false,
       specs: [
-        { label: "You get", value: "1 edited Reel (10–30 sec) with dynamic multi-angle video, including cutaway shots, captions & music sync" },
-        { label: "You can bring", value: "1–2 outfits" },
-        { label: "Shoot time", value: "1–2 hours" },
+        { label: "You get", value: "1 dynamic multi-angle Reel (10–30s), includes cutaway shots, captions & music sync" },
+        { label: "You can bring", value: "Up to 2 outfits" },
+        { label: "Shoot time", value: "60 mins" },
         { label: "Ready in", value: "2 days" }
       ]
     },
     {
-      name: "Studio Creator",
-      descLead: "Photos and video.",
-      descText: "Both from one visit.",
+      name: "The Studio Creator",
+      meta: "Photos + Reel · 90 Mins",
+      oldPrice: "₹3,499",
       price: "₹1,999",
       badge: "MOST POPULAR",
       featured: true,
       specs: [
-        { label: "You get", value: "10–15 photos + 1 edited Reel with dynamic multi-angle video, including cutaway shots, captions & music sync" },
-        { label: "Variety", value: "2–3 lighting styles" },
-        { label: "Shoot time", value: "1–3 hours" },
+        { label: "You get", value: "10 edited photos + 1 dynamic multi-angle Reel (10–30s)" },
+        { label: "You can bring", value: "Up to 2 outfits · 2 lighting looks" },
+        { label: "Shoot time", value: "90 mins" },
         { label: "Ready in", value: "3 days" }
       ]
     }
   ],
+
+  // --------------------------------------------------------------------------
+  // OPTIONAL ADD-ONS & BOOKING TERMS (placed right after Featured Work)
+  // --------------------------------------------------------------------------
+  addOns: [
+    "Extra edited photos: ₹150/photo (or ₹699 for 5)",
+    "All unedited raw photos (Drive link): ₹799",
+    "Second Reel cut (same shoot): ₹999",
+    "24-hour express delivery: ₹499"
+  ],
+
+  bookingTerms: [
+    "50% advance to lock your slot; balance due on shoot day.",
+    "Session timer starts at your scheduled slot — please arrive 10 mins early.",
+    "Includes 1 free revision round (extra revisions at ₹250).",
+    "Raw files are not included unless purchased as an add-on."
+  ],
+
+  extrasCta: {
+    text: "Have a question or want to lock a date?",
+    buttonText: "Get in touch →",
+    buttonHref: "#contact"
+  },
   // Contact section details
   contact: {
     heading: "Let's work together",
