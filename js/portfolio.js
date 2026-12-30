@@ -1,6 +1,6 @@
 // ============================================================================
 // PORTFOLIO PAGE: SHOOT GROUPING, CATEGORY FILTER, PAGINATION,
-// SHOOT LIGHTBOX + FULLSCREEN MODAL CAROUSEL (SHOOT-ONLY)
+// AND SINGLE-STEP FULLSCREEN GALLERY WITH FILMSTRIP
 // ============================================================================
 
 (function () {
@@ -9,31 +9,34 @@
   const shootsGrid = document.getElementById('shootsGrid');
   const paginationEl = document.getElementById('portfolioPagination');
 
-  const shootLightbox = document.getElementById('shootLightbox');
-  const shootLightboxTitle = document.getElementById('shootLightboxTitle');
-  const shootLightboxMeta = document.getElementById('shootLightboxMeta');
-  const shootThumbs = document.getElementById('shootThumbs');
-  const shootLightboxClose = document.getElementById('shootLightboxClose');
-
-  const modal = document.getElementById('photoModal');
-  const modalImg = document.getElementById('modalImage');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalDesc = document.getElementById('modalDesc');
-  const modalCounter = document.getElementById('modalCounter');
+  // Fullscreen gallery elements
+  const lightbox = document.getElementById('galleryLightbox');
+  const counterEl = document.getElementById('galleryCounter');
+  const closeBtn = document.getElementById('galleryClose');
+  const stageEl = document.getElementById('galleryStage');
+  const imageEl = document.getElementById('galleryImage');
+  const prevBtn = document.getElementById('galleryPrev');
+  const nextBtn = document.getElementById('galleryNext');
+  const titleEl = document.getElementById('galleryTitle');
+  const subtitleEl = document.getElementById('gallerySubtitle');
+  const filmstripEl = document.getElementById('galleryFilmstrip');
 
   if (!shootsGrid) return;
 
-  const PAGE_SIZE = 12; // Number of shoots per page
+  const PAGE_SIZE = 12;
 
   let allShoots = [];
   let filteredShoots = [];
   let currentCategory = 'All';
   let currentPage = 1;
 
-  let modalPhotos = [];
-  let modalIndex = 0;
+  // Active gallery state
+  let galleryPhotos = [];
+  let galleryIndex = 0;
+  let galleryShootTitle = '';
+  let activeShoot = null;
 
-  // Normalize category names (handles spaces, case, invisible chars, legacy names)
+  // Category helpers
   function normalizeCategory(value) {
     return String(value || '')
       .replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ')
@@ -53,7 +56,7 @@
       .map(part => (part === 'landscape/nature' || part === 'landscape' ? 'nature' : part));
   }
 
-  // Fetch all photos and group them into shoots by shoot_slug
+  // Fetch rows from Supabase and group into shoots
   async function loadShoots() {
     try {
       const url = `${cfg.supabaseUrl}/rest/v1/portfolio?select=*&order=sort_order.asc,created_at.desc`;
@@ -67,8 +70,6 @@
 
       rows.forEach(row => {
         const rawSlug = (row.shoot_slug || '').trim();
-        // Photos with the same shoot_slug are grouped into one shoot card.
-        // Photos with no shoot_slug become individual single-photo shoots.
         const key = rawSlug ? rawSlug.toLowerCase() : `single-${row.id}`;
 
         if (!map.has(key)) {
@@ -92,7 +93,6 @@
       allShoots = [];
     }
 
-    // Optional shareable URL params (?category=Portrait&page=2)
     const params = new URLSearchParams(location.search);
     const urlCat = params.get('category');
     if (urlCat) {
@@ -182,7 +182,8 @@
       card.addEventListener('click', () => {
         const pageIdx = Number(card.dataset.index);
         const shoot = pageShoots[pageIdx];
-        openShootLightbox(shoot);
+        // Open fullscreen gallery immediately at photo 0
+        openGallery(shoot);
       });
     });
   }
@@ -220,108 +221,135 @@
     });
   }
 
-  // SHOOT LIGHTBOX: thumbnail grid of all photos in the clicked shoot
-  function openShootLightbox(shoot) {
-    shootLightboxTitle.textContent = shoot.title;
-    shootLightboxMeta.textContent = `${shoot.category} · ${shoot.count} ${shoot.count === 1 ? 'photo' : 'photos'}`;
+  // ==========================================================================
+  // SINGLE-STEP FULLSCREEN GALLERY
+  // ==========================================================================
 
-    shootThumbs.innerHTML = shoot.photos.map((photo, idx) => `
-      <button class="shoot-thumb" type="button" data-idx="${idx}" aria-label="Open ${photo.title}">
-        <img src="${photo.image_url}" alt="${photo.title}" loading="lazy">
+  function openGallery(shoot) {
+    activeShoot = shoot;
+    galleryPhotos = shoot.photos || [];
+    galleryShootTitle = shoot.title || '';
+    galleryIndex = 0;
+
+    if (!galleryPhotos.length) return;
+
+    // Build filmstrip once for this shoot
+    filmstripEl.innerHTML = galleryPhotos.map((photo, idx) => `
+      <button class="gallery-thumb" type="button" data-index="${idx}" aria-label="View photo ${idx + 1}">
+        <img src="${photo.image_url}" alt="${photo.title || ''}" loading="lazy">
       </button>
     `).join('');
 
-    shootThumbs.querySelectorAll('.shoot-thumb').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.idx);
-        openFullscreenModal(shoot.photos, idx);
-      });
+    // Show/hide nav arrows if single photo
+    const single = galleryPhotos.length <= 1;
+    prevBtn.style.display = single ? 'none' : '';
+    nextBtn.style.display = single ? 'none' : '';
+
+    updateGalleryView(true);
+
+    lightbox.classList.add('open');
+    document.body.classList.add('modal-open'); // Locks scroll & hides floating badge
+  }
+
+  function closeGallery() {
+    lightbox.classList.remove('open');
+    document.body.classList.remove('modal-open');
+  }
+
+  function updateGalleryView(initial) {
+    if (!galleryPhotos.length) return;
+
+    // Wrap around index
+    if (galleryIndex < 0) galleryIndex = galleryPhotos.length - 1;
+    if (galleryIndex >= galleryPhotos.length) galleryIndex = 0;
+
+    const item = galleryPhotos[galleryIndex];
+
+    // Main image
+    imageEl.src = item.image_url;
+    imageEl.alt = item.title || '';
+
+    // Counter top-left
+    counterEl.textContent = `${galleryIndex + 1} / ${galleryPhotos.length}`;
+
+    // Caption below image
+    titleEl.textContent = item.title || galleryShootTitle || '';
+    const subParts = [];
+    if (item.category) subParts.push(item.category);
+    if (item.description) subParts.push(item.description);
+    if (!subParts.length && galleryShootTitle) subParts.push(galleryShootTitle);
+    subtitleEl.textContent = subParts.join(' · ');
+
+    // Highlight active filmstrip thumb
+    const thumbs = filmstripEl.querySelectorAll('.gallery-thumb');
+    thumbs.forEach((t, idx) => {
+      t.classList.toggle('is-active', idx === galleryIndex);
     });
 
-    shootLightbox.classList.add('open');
-    document.body.classList.add('modal-open');
-  }
-
-  function closeShootLightbox() {
-    shootLightbox.classList.remove('open');
-    if (!modal.classList.contains('open')) {
-      document.body.classList.remove('modal-open');
+    // Center active thumbnail in the filmstrip horizontally
+    const activeThumb = thumbs[galleryIndex];
+    if (activeThumb) {
+      const targetLeft = activeThumb.offsetLeft - (filmstripEl.clientWidth / 2) + (activeThumb.clientWidth / 2);
+      filmstripEl.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: initial ? 'auto' : 'smooth'
+      });
     }
+
+    // Preload immediate neighbors so next/prev feels instant
+    const preloadNext = galleryPhotos[galleryIndex + 1] || galleryPhotos[0];
+    const preloadPrev = galleryPhotos[galleryIndex - 1] || galleryPhotos[galleryPhotos.length - 1];
+    [preloadNext, preloadPrev].forEach(p => {
+      if (p && p.image_url) {
+        const img = new Image();
+        img.src = p.image_url;
+      }
+    });
   }
 
-  shootLightboxClose?.addEventListener('click', closeShootLightbox);
-  shootLightbox?.addEventListener('click', (e) => {
-    if (e.target === shootLightbox) closeShootLightbox();
-  });
-
-  // FULLSCREEN MODAL: swipes only through the current shoot's photos
-  function openFullscreenModal(photos, startIndex) {
-    modalPhotos = photos;
-    modalIndex = startIndex;
-    updateModal();
-    modal.classList.add('open');
-    document.body.classList.add('modal-open');
-  }
-
-  function closeFullscreenModal() {
-    modal.classList.remove('open');
-    if (!shootLightbox.classList.contains('open')) {
-      document.body.classList.remove('modal-open');
-    }
-  }
-
-  function updateModal() {
-    if (!modalPhotos.length) return;
-    if (modalIndex < 0) modalIndex = modalPhotos.length - 1;
-    if (modalIndex >= modalPhotos.length) modalIndex = 0;
-    const item = modalPhotos[modalIndex];
-    modalImg.src = item.image_url;
-    modalImg.alt = item.title || '';
-    modalTitle.textContent = item.title || '';
-    modalDesc.textContent = item.description || '';
-    modalCounter.textContent = `${modalIndex + 1} / ${modalPhotos.length}`;
-  }
-
-  document.getElementById('modalPrev')?.addEventListener('click', (e) => {
+  // Navigation controls
+  prevBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
-    modalIndex--;
-    updateModal();
+    galleryIndex--;
+    updateGalleryView(false);
   });
-  document.getElementById('modalNext')?.addEventListener('click', (e) => {
+
+  nextBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
-    modalIndex++;
-    updateModal();
-  });
-  document.getElementById('modalClose')?.addEventListener('click', closeFullscreenModal);
-
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal || e.target.classList.contains('modal-stage')) {
-      closeFullscreenModal();
-    }
+    galleryIndex++;
+    updateGalleryView(false);
   });
 
+  closeBtn?.addEventListener('click', closeGallery);
+
+  // Clicking filmstrip thumbnail jumps to that photo
+  filmstripEl?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.gallery-thumb');
+    if (!btn) return;
+    galleryIndex = Number(btn.dataset.index);
+    updateGalleryView(false);
+  });
+
+  // Keyboard navigation
   document.addEventListener('keydown', (e) => {
-    if (modal.classList.contains('open')) {
-      if (e.key === 'Escape') closeFullscreenModal();
-      if (e.key === 'ArrowLeft') { modalIndex--; updateModal(); }
-      if (e.key === 'ArrowRight') { modalIndex++; updateModal(); }
-      return;
-    }
-    if (shootLightbox.classList.contains('open')) {
-      if (e.key === 'Escape') closeShootLightbox();
-    }
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'ArrowLeft') { galleryIndex--; updateGalleryView(false); }
+    if (e.key === 'ArrowRight') { galleryIndex++; updateGalleryView(false); }
   });
 
+  // Touch swipe on main stage
   let touchStartX = 0;
-  modal?.addEventListener('touchstart', (e) => {
+  stageEl?.addEventListener('touchstart', (e) => {
     touchStartX = e.touches[0].clientX;
   }, { passive: true });
 
-  modal?.addEventListener('touchend', (e) => {
+  stageEl?.addEventListener('touchend', (e) => {
     const diff = e.changedTouches[0].clientX - touchStartX;
     if (Math.abs(diff) > 40) {
-      if (diff < 0) modalIndex++; else modalIndex--;
-      updateModal();
+      if (diff < 0) galleryIndex++;
+      else galleryIndex--;
+      updateGalleryView(false);
     }
   }, { passive: true });
 
