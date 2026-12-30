@@ -1327,6 +1327,10 @@ html[data-theme="dark"] .pack-price {
   object-position: 50% 25%; /* Overridden inline per row via cover_position */
   display: block;
 }
+.shoot-cover-wrap img.shoot-cover-contain {
+  object-fit: contain;
+  padding: 10px;
+}
 
 .shoot-count-badge {
   position: absolute;
