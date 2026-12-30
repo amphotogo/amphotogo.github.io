@@ -31,7 +31,7 @@
   <main class="page-section">
     <div class="container">
       <h1>Portfolio</h1>
-      <p class="page-intro">Browse full shoots by category. Click a shoot to see all its photos.</p>
+      <p class="page-intro">Browse full shoots by category. Click a shoot to view all its photos.</p>
 
       <div class="category-bar" id="portfolioCategoryBar"></div>
       <div class="shoots-grid" id="shootsGrid"></div>
@@ -51,23 +51,9 @@
     </div>
   </footer>
 
-  <!-- SHOOT LIGHTBOX: shows all photos of one shoot as thumbnails -->
-  <div class="shoot-lightbox" id="shootLightbox" role="dialog" aria-modal="true" aria-label="Shoot gallery">
-    <div class="shoot-lightbox-panel">
-      <div class="shoot-lightbox-header">
-        <div>
-          <h2 id="shootLightboxTitle"></h2>
-          <div class="shoot-lightbox-meta" id="shootLightboxMeta"></div>
-        </div>
-        <button class="modal-close" id="shootLightboxClose" type="button">✕ Close</button>
-      </div>
-      <div class="shoot-thumbs" id="shootThumbs"></div>
-    </div>
-  </div>
-
   <!-- ================================================================
-       FULLSCREEN PORTFOLIO GALLERY VIEWER (single-step, Unsplash-style)
-       Opens directly from a shoot card; includes counter, caption & filmstrip.
+       SINGLE-STEP FULLSCREEN GALLERY VIEWER (Unsplash-style)
+       All IDs below are required by js/portfolio.js
        ================================================================ -->
   <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Shoot photo gallery">
     <div class="gallery-topbar">
