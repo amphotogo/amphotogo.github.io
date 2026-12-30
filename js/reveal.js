@@ -64,9 +64,12 @@
   }
 
   // Run on initial elements
-  function scan() {
+   function scan() {
     STATIC_SELECTORS.forEach(sel => tagElements(sel, 0));
-    DYNAMIC_SELECTORS.forEach(sel => tagElements(sel, 65));
+    tagElements('.packs-grid .pack-card', 60);
+    tagElements('.extras-grid .extra-box', 80);
+    tagElements('.extras-cta', 0);
+    DYNAMIC_SELECTORS.forEach(sel => tagElements(sel, 60));
   }
 
   // Re-scan when main.js or blog.js injects new cards after Supabase loads
