@@ -92,21 +92,21 @@ window.SITE_CONFIG = {
   packs: [
     {
       name: "The Studio Snap",
-      meta: "Photos Only · 45 Mins",
+      meta: "Photos Only · 1 - 2 hours",
       oldPrice: "₹1,299",
       price: "₹999",
       badge: "",
       featured: false,
       specs: [
-        { label: "You get", value: "8 edited photos (IG & DP ready)" },
+        { label: "You get", value: "10 - 15 edited photos (IG & DP ready)" },
         { label: "You can bring", value: "1 outfit · 1 lighting setup" },
-        { label: "Shoot time", value: "45 mins" },
+        { label: "Shoot time", value: "1-2 hours" },
         { label: "Ready in", value: "2 days" }
       ]
     },
     {
       name: "The Studio Clip",
-      meta: "Reel Only · 60 Mins",
+      meta: "Reel Only · 1 - 2 hours",
       oldPrice: "₹1,999",
       price: "₹1,499",
       badge: "",
@@ -114,21 +114,21 @@ window.SITE_CONFIG = {
       specs: [
         { label: "You get", value: "1 dynamic multi-angle Reel (10–30s), includes cutaway shots, captions & music sync" },
         { label: "You can bring", value: "Up to 2 outfits" },
-        { label: "Shoot time", value: "60 mins" },
+        { label: "Shoot time", value: "1–2 hours" },
         { label: "Ready in", value: "2 days" }
       ]
     },
     {
       name: "The Studio Creator",
-      meta: "Photos + Reel · 90 Mins",
+      meta: "Photos + Reel · 2 - 4 hours",
       oldPrice: "₹3,499",
       price: "₹1,999",
       badge: "MOST POPULAR",
       featured: true,
       specs: [
-        { label: "You get", value: "10 edited photos + 1 dynamic multi-angle Reel (10–30s)" },
+        { label: "You get", value: "10-15 edited photos + 1 dynamic multi-angle Reel (10–30s)" },
         { label: "You can bring", value: "Up to 2 outfits · 2 lighting looks" },
-        { label: "Shoot time", value: "90 mins" },
+        { label: "Shoot time", value: "2 - 3 hours" },
         { label: "Ready in", value: "3 days" }
       ]
     }
@@ -138,8 +138,8 @@ window.SITE_CONFIG = {
   // OPTIONAL ADD-ONS & BOOKING TERMS (placed right after Featured Work)
   // --------------------------------------------------------------------------
   addOns: [
-    "Extra edited photos: ₹150/photo (or ₹699 for 5)",
-    "All unedited raw photos (Drive link): ₹799",
+    "Extra edited photos: ₹150/photo (or ₹599 for 5)",
+    "All unedited raw photos (Drive link): ₹499",
     "Second Reel cut (same shoot): ₹999",
     "24-hour express delivery: ₹499"
   ],
